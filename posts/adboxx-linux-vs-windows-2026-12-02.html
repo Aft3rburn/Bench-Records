@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Same Box, New OS: ADBOXX Runs 4x Faster on Linux — Bench Records</title>
+<meta name="description" content="The lab’s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady...." />
+<link rel="canonical" href="https://aft3rburn.github.io/Bench-Records/posts/adboxx-linux-vs-windows-2026-12-02.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Bench Records" />
+<meta property="og:title" content="Same Box, New OS: ADBOXX Runs 4x Faster on Linux" />
+<meta property="og:description" content="The lab’s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady...." />
+<meta property="og:url" content="https://aft3rburn.github.io/Bench-Records/posts/adboxx-linux-vs-windows-2026-12-02.html" />
+<meta property="og:image" content="https://aft3rburn.github.io/Bench-Records/posts/img/adboxx-linux-vs-windows-2026-12-02.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Same Box, New OS: ADBOXX Runs 4x Faster on Linux" />
+<meta name="twitter:description" content="The lab’s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady...." />
+<meta name="twitter:image" content="https://aft3rburn.github.io/Bench-Records/posts/img/adboxx-linux-vs-windows-2026-12-02.webp" />
+<link rel="alternate" type="application/rss+xml" title="Bench Records" href="../feed.xml" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Same Box, New OS: ADBOXX Runs 4x Faster on Linux", "description": "The lab’s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady....", "author": {"@type": "Person", "name": "Jack"}, "publisher": {"@type": "Organization", "name": "Bench Records"}, "mainEntityOfPage": "https://aft3rburn.github.io/Bench-Records/posts/adboxx-linux-vs-windows-2026-12-02.html", "datePublished": "2026-12-02", "image": "https://aft3rburn.github.io/Bench-Records/posts/img/adboxx-linux-vs-windows-2026-12-02.webp"}</script>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0b0f14;
+    --bg-2:#0e141c;
+    --panel:#111a25;
+    --panel-2:#131f2d;
+    --border:#1f2f44;
+    --border-soft:#1a2636;
+    --text:#d3dce6;
+    --text-strong:#eef3f8;
+    --muted:#8b9aab;
+    --muted-2:#6f8296;
+    --accent:#4a90c4;
+    --accent-strong:#6aa9d8;
+    --accent-dim:#1d3a56;
+    --accent-bg:#12273d;
+    --code-bg:#0d1620;
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-strong); text-decoration:none}
+  a:hover{text-decoration:underline; text-underline-offset:3px}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+  /* Header */
+  .site-header{
+    border-bottom:1px solid var(--border-soft);
+    background:var(--bg-2);
+  }
+  .site-header-inner{
+    max-width:780px; margin:0 auto; padding:22px 20px 18px;
+    display:flex; flex-wrap:wrap; gap:14px 24px; align-items:flex-end; justify-content:space-between;
+  }
+  .brand{line-height:1.15}
+  .brand a{color:var(--text-strong); text-decoration:none}
+  .brand a:hover{text-decoration:none}
+  .brand-name{font-size:1.55rem; font-weight:700; letter-spacing:-0.02em}
+  .brand-name span{color:var(--accent)}
+  .tagline{margin:6px 0 0; color:var(--muted); font-size:0.94rem; max-width:46ch}
+  nav.main-nav{display:flex; gap:6px; flex-wrap:wrap}
+  nav.main-nav a{
+    color:var(--muted); font-size:0.92rem; font-weight:600; padding:7px 10px; border-radius:6px; text-decoration:none;
+  }
+  nav.main-nav a:hover{color:var(--text-strong); background:var(--panel); text-decoration:none}
+  nav.main-nav a[aria-current="page"]{color:var(--text-strong); background:var(--accent-bg)}
+
+  main{max-width:780px; margin:0 auto; padding:28px 20px 56px}
+  .page{display:none}
+  .page.active{display:block}
+
+  /* Home — post list */
+  .section-label{
+    font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-2);
+    margin:4px 0 14px;
+  }
+  .post-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+  .post-item{
+    padding:20px 0 22px; border-top:1px solid var(--border-soft);
+  }
+  .post-item:first-child{border-top:none; padding-top:6px}
+  .post-meta{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-bottom:8px; font-size:0.82rem; color:var(--muted)}
+  .status{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    border:1px solid var(--border);
+  }
+  .status.published{color:#8fc1e9; background:var(--accent-bg); border-color:var(--accent-dim)}
+  .status.soon{color:var(--muted); background:var(--panel)}
+  .post-item h2{margin:0 0 8px; font-size:1.28rem; line-height:1.3; letter-spacing:-0.015em}
+  .post-item h2 a{color:var(--text-strong)}
+  .post-item h2 a:hover{color:var(--accent-strong); text-decoration:none}
+  .post-item p{margin:0; color:var(--muted); font-size:0.97rem; line-height:1.65; max-width:68ch}
+  .post-item .key-numbers{margin-top:10px; display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.78rem; color:var(--text);
+    background:var(--panel); border:1px solid var(--border-soft); padding:4px 8px; border-radius:6px;
+  }
+  .chip b{color:var(--accent-strong); font-weight:700}
+
+  .home-note{
+    margin-top:28px; padding:16px 18px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    color:var(--muted); font-size:0.93rem; line-height:1.65;
+  }
+  .home-note strong{color:var(--text)}
+
+  /* Article */
+  .back-link{font-size:0.9rem; font-weight:600; display:inline-block; margin-bottom:18px}
+  article h1{
+    margin:0 0 10px; font-size:1.95rem; line-height:1.18; letter-spacing:-0.025em; color:var(--text-strong); text-wrap:balance;
+  }
+  @media (max-width:560px){ article h1{font-size:1.62rem} }
+  .article-meta{color:var(--muted); font-size:0.88rem; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center}
+  .article-body{font-size:1.02rem; line-height:1.78; color:var(--text)}
+  .article-body p{margin:0 0 18px}
+  .article-body h2{
+    margin:30px 0 12px; font-size:1.22rem; line-height:1.3; color:var(--text-strong); letter-spacing:-0.01em;
+    padding-top:6px;
+  }
+  .article-body h2:first-child{margin-top:0}
+  .article-body strong{color:var(--text-strong)}
+  .article-body ul{margin:0 0 18px; padding-left:22px}
+  .article-body ul li{margin:0 0 8px}
+  .article-body ul li:last-child{margin-bottom:0}
+  .article-body code{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.88em;
+    background:var(--code-bg); border:1px solid var(--border-soft); padding:1px 5px; border-radius:5px; color:#b9d4ec; overflow-wrap:anywhere;
+  }
+  .lede{font-size:1.08rem; color:#e3ebf3}
+
+  /* Tables — fit the column at every width, no sideways scroll */
+  .table-wrap{margin:14px 0 22px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel)}
+  table{width:100%; border-collapse:collapse; font-size:0.92rem; line-height:1.5}
+  caption{text-align:left; padding:12px 14px 0; font-weight:700; color:var(--text-strong); font-size:0.92rem}
+  th, td{padding:10px 14px; text-align:left; vertical-align:top; overflow-wrap:break-word}
+  thead th{
+    background:var(--panel-2); color:var(--muted); font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:700;
+    border-bottom:1px solid var(--border);
+  }
+  tbody tr + tr td, tbody tr + tr th{border-top:1px solid var(--border-soft)}
+  tbody th{font-weight:600; color:var(--text-strong); width:34%}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.86rem}
+  @media (max-width:560px){
+    th, td{padding:9px 10px}
+    table{font-size:0.88rem}
+    td.num, th.num{white-space:normal}
+    tbody th{width:38%}
+  }
+
+  .article-hero{margin:0 0 26px}
+  .article-hero img{
+    width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:var(--panel);
+  }
+
+  figure.bench-figure{margin:22px 0 26px}
+  figure.bench-figure img{
+    width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:var(--panel);
+  }
+  figcaption{margin-top:10px; color:var(--muted); font-size:0.88rem; line-height:1.55}
+  figcaption strong{color:var(--text)}
+
+  .verdict{
+    margin:24px 0; padding:16px 18px; border:1px solid var(--accent-dim); background:var(--accent-bg); border-radius:var(--radius);
+  }
+  .verdict .verdict-label{font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-strong); margin-bottom:6px}
+  .verdict p{margin:0}
+
+  .caveats{
+    margin:22px 0; padding:4px 18px 6px; border:1px solid var(--border); border-radius:var(--radius); background:var(--panel);
+  }
+  .caveats h2{margin-top:16px}
+
+  .signoff{
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:0.95rem; line-height:1.7;
+  }
+  .signoff strong{color:var(--text)}
+
+  /* Journey post — announcement links */
+  .platform-links{list-style:none; margin:18px 0 22px; padding:0; display:flex; flex-direction:column; gap:10px}
+  .platform-links li{
+    padding:13px 16px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    font-size:0.97rem; line-height:1.6; color:var(--muted);
+  }
+  .platform-links a{font-weight:700; color:var(--text-strong)}
+  .platform-links a:hover{color:var(--accent-strong)}
+
+  /* About — music hardware list */
+  .gear-list{margin:0; padding:0 0 0 20px; font-size:0.97rem; line-height:1.7; color:var(--text)}
+  .gear-list li{margin:0 0 4px}
+  .gear-list li:last-child{margin-bottom:0}
+
+  /* Jack's Corner */
+  .byline{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    color:#f0c987; background:#2e2413; border:1px solid #57471f;
+  }
+  .corner-intro{
+    margin:0 0 26px; padding:18px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+  }
+  .corner-intro p{margin:0 0 12px; color:var(--muted); font-size:0.97rem; line-height:1.7}
+  .corner-intro p:last-child{margin-bottom:0}
+  .corner-intro strong{color:var(--text)}
+  .corner-signoff{
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:0.95rem; line-height:1.7;
+  }
+  .corner-signoff strong{color:var(--text)}
+
+  .stub-banner{
+    display:inline-flex; margin-bottom:16px; padding:4px 10px; border-radius:999px; border:1px solid var(--border);
+    background:var(--panel); color:var(--muted); font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  }
+
+  /* About */
+  .about-body{font-size:1.02rem; line-height:1.78}
+  .about-body p{margin:0 0 18px}
+  .about-body h2{margin:28px 0 12px; font-size:1.22rem; color:var(--text-strong)}
+  dl.hardware{margin:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel)}
+  dl.hardware > div{display:grid; grid-template-columns: 180px 1fr; border-top:1px solid var(--border-soft)}
+  dl.hardware > div:first-child{border-top:none}
+  dl.hardware dt{padding:11px 14px; font-weight:600; color:var(--text-strong); font-size:0.92rem; background:var(--panel-2)}
+  dl.hardware dd{margin:0; padding:11px 14px; font-size:0.92rem; color:var(--text)}
+  @media (max-width:560px){
+    dl.hardware > div{grid-template-columns:1fr}
+    dl.hardware dt{padding-bottom:2px}
+    dl.hardware dd{padding-top:2px}
+  }
+
+  footer{
+    border-top:1px solid var(--border-soft); margin-top:8px;
+  }
+  .footer-inner{
+    max-width:780px; margin:0 auto; padding:20px; color:var(--muted-2); font-size:0.85rem;
+    display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+
+.related-posts { margin-top: 2.5rem; }
+.comments-link { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="brand">
+      <a href="../index.html" class="brand-name">Bench<span> Records</span></a>
+      <p class="tagline">Vendor claims, tested on local hardware. Full records published.</p>
+    </div>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Posts</a>
+      <a href="../index.html#/jacks-corner">Jack&rsquo;s Corner</a>
+      <a href="../index.html#/about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section aria-label="Same Box, New OS: ADBOXX Runs 4x Faster on Linux">
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+    <article>
+
+      <h1>Same Box, New OS: ADBOXX Runs 4x Faster on Linux</h1>
+      <div class="article-meta">
+        <span>2 Dec 2026</span><span>&middot;</span><span>Bench dates: 2026-12-01 and 2026-12-02</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="img/adboxx-linux-vs-windows-2026-12-02.webp" alt="A black workstation tower with its side panel removed and three graphics cards visible inside, lit in cool blue against a dark background, editorial illustration" width="1920" height="1280" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the machine; the results below stand on the numbers in the text.</figcaption>
+      </figure>
+
+      <div class="article-body">
+<p>The newest machine in the lab is a BOXX APEXX S3 workstation, and it arrived with a question attached. It carries three small NVIDIA RTX A1000 cards, 8 GB each, and it dual boots: Windows 11 Pro on one drive, Ubuntu 26.04.1 LTS on another, each install entirely its own. So I ran the same model, served by the same software at the same version, on both sides of that boot menu. Nothing changed but the operating system. The gap was not small.</p>
+
+          <h2>The setup</h2>
+          <p>The test is deliberately plain. Qwen3-Coder 30B, served by Ollama 0.40.19 on both operating systems, answering a Fibonacci generation prompt at temperature 0 with an 8k context. The model is far too big for one 8 GB card, so it splits its layers across all three, and the cards talk to each other over PCIe. That split is the whole story of this bench.</p>
+          <table>
+            <caption>Test setup</caption>
+            <tbody>
+              <tr><th scope="row">Machine</th><td>BOXX APEXX S3</td></tr>
+              <tr><th scope="row">CPU</th><td>Intel Core i9-12900K</td></tr>
+              <tr><th scope="row">Memory</th><td>64 GB</td></tr>
+              <tr><th scope="row">GPUs</th><td>3x NVIDIA RTX A1000, 8 GB each, 24 GB total</td></tr>
+              <tr><th scope="row">Operating systems</th><td>Windows 11 Pro and Ubuntu 26.04.1 LTS, each on its own drive</td></tr>
+              <tr><th scope="row">Model</th><td>Qwen3-Coder 30B</td></tr>
+              <tr><th scope="row">Server</th><td>Ollama 0.40.19, identical version on both</td></tr>
+              <tr><th scope="row">Prompt</th><td>Fibonacci generation, temperature 0, 8k context</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Windows: fast one run, slow the next</h2>
+          <p>On Windows the same bench could not tell the same story twice. Generation speed swung from 8.0 to 53.3 tokens per second across runs, with a median of about 15, even though the work sat 98% on the GPUs. A median that wide is barely a median at all; any single run could land almost anywhere in that range. Stretching the context to 32k made it worse: 6.38 tokens per second, with part of the model spilling onto the CPU.</p>
+
+          <h2>Linux: the same split, without the penalty</h2>
+          <p>Booted into Ubuntu, the same box settled down. Warm runs came in at 63.65 and 63.98 tokens per second, 99% on the GPUs, which is about 4.3 times the Windows median. I also ran the same weights under llama.cpp on Linux: prompt processing at 1,358 tokens per second and generation at 69.0, plus or minus 2.9, tokens per second, a nose ahead of Ollama on the same system.</p>
+          <table>
+            <caption>Qwen3-Coder 30B generation, tokens per second</caption>
+            <thead>
+              <tr><th scope="col">Configuration</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Windows 11 Pro, Ollama, 8k context</th><td>median about 15, range 8.0 to 53.3, 98% GPU</td></tr>
+              <tr><th scope="row">Windows 11 Pro, Ollama, 32k context</th><td>6.38, with spill onto the CPU</td></tr>
+              <tr><th scope="row">Ubuntu 26.04.1, Ollama, 8k context</th><td>63.65 and 63.98 warm, 99% GPU</td></tr>
+              <tr><th scope="row">Ubuntu 26.04.1, llama.cpp, same weights</th><td>69.0 plus or minus 2.9 generation, 1,358 prompt processing</td></tr>
+            </tbody>
+          </table>
+          <p>My read of it: the layer split itself is not the problem. Splitting a model across three modest cards over PCIe costs something everywhere, but on Windows that cost arrived unpredictably and sometimes swamped the run, while under Linux the same split largely stops hurting. Same silicon, same model, same server version. Only the OS changed.</p>
+
+          <h2>The honest caveats</h2>
+          <p>Two, and they matter. First, the Linux figures come from short generations, and short generations run hot; I have not yet measured the rate a long generation settles to, so treat 64 as a warm short-run figure, not a promise about an hour of sustained output. Second, the Windows median hides as much as it says: the honest Windows result is the range, and the range is the problem. A machine that answers at 53 tokens per second on one run and 8 on the next is not a machine you can plan around.</p>
+          <p>What this settles for the lab: the BOXX does its model work on the Linux side. It keeps its Windows install, on its own drive, untouched. Dual boot earned its keep in one evening.</p>
+          <p>Method and sources: benches run 1 and 2 Dec 2026 on the BOXX APEXX S3 described above. Identical model and Ollama 0.40.19 build on both operating systems; speeds are server-reported generation rates. The full run record is kept in the lab&rsquo;s bench archive.</p>
+      </div>
+
+      <p class="comments-link"><a href="https://aft3rburn.github.io/Bench-Records/#/post/adboxx-linux-vs-windows-2026-12-02">Comments on this post</a></p>
+    
+    </article>
+    <nav class="related-posts" aria-label="Related posts">
+      <p class="section-label">Related posts</p>
+      <ul>
+        <li><a href="rx-7900-xt-flux-klein-2026-11-27.html">FLUX.3 Klein on the RX 7900 XT: Nine and a Half Seconds a Frame</a></li>
+        <li><a href="blackwell-flux-klein-2026-11-27.html">FLUX.3 Klein on a Blackwell Laptop Card: Four Seconds a Frame</a></li>
+        <li><a href="rx-580-flux-klein-2026-11-23.html">FLUX.3 Klein on an RX 580: Seven and a Half Minutes a Frame</a></li>
+      </ul>
+    </nav>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>Bench Records — local AI benchmarks, full records published.</span>
+    <span>Nothing sponsored.</span>
+  </div>
+</footer>
+</body>
+</html>

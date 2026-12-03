@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Same Box, New OS: ADBOXX Runs 4x Faster on Linux</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/adboxx-linux-vs-windows-2026-12-02.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/adboxx-linux-vs-windows-2026-12-02.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The lab’s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady....</description>
+    </item>
     <item>
       <title>FLUX.3 Klein on the RX 7900 XT: Nine and a Half Seconds a Frame</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/rx-7900-xt-flux-klein-2026-11-27.html</link>
