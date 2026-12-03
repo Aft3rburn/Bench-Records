@@ -258,7 +258,18 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                  <li class="post-item">
+                                                                        <li class="post-item">
+        <div class="post-meta">
+          <span>2 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/adboxx-linux-vs-windows-2026-12-02">Same Box, New OS: ADBOXX Runs 4x Faster on Linux</a></h2>
+        <p>The lab&rsquo;s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady. Same silicon, same model, only the OS changed.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>27 Nov 2026</span>
           <span class="status published">Published</span>
@@ -754,7 +765,69 @@
     </article>
   </section>
 
-                    <!-- ============ JACK'S CORNER POST 10: 7900 XT FLUX KLEIN ============ -->
+                      <!-- ============ JACK'S CORNER POST 11: ADBOXX LINUX VS WINDOWS ============ -->
+  <section class="page" id="page-adboxx-linux-vs-windows-2026-12-02" aria-label="Same Box, New OS: ADBOXX Runs 4x Faster on Linux">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>Same Box, New OS: ADBOXX Runs 4x Faster on Linux</h1>
+      <div class="article-meta">
+        <span>2 Dec 2026</span><span>&middot;</span><span>Bench dates: 2026-12-01 and 2026-12-02</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/adboxx-linux-vs-windows-2026-12-02.webp" alt="A black workstation tower with its side panel removed and three graphics cards visible inside, lit in cool blue against a dark background, editorial illustration" width="1920" height="1280" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the machine; the results below stand on the numbers in the text.</figcaption>
+      </figure>
+
+      <div class="article-body">
+<p>The newest machine in the lab is a BOXX APEXX S3 workstation, and it arrived with a question attached. It carries three small NVIDIA RTX A1000 cards, 8 GB each, and it dual boots: Windows 11 Pro on one drive, Ubuntu 26.04.1 LTS on another, each install entirely its own. So I ran the same model, served by the same software at the same version, on both sides of that boot menu. Nothing changed but the operating system. The gap was not small.</p>
+
+          <h2>The setup</h2>
+          <p>The test is deliberately plain. Qwen3-Coder 30B, served by Ollama 0.40.19 on both operating systems, answering a Fibonacci generation prompt at temperature 0 with an 8k context. The model is far too big for one 8 GB card, so it splits its layers across all three, and the cards talk to each other over PCIe. That split is the whole story of this bench.</p>
+          <table>
+            <caption>Test setup</caption>
+            <tbody>
+              <tr><th scope="row">Machine</th><td>BOXX APEXX S3</td></tr>
+              <tr><th scope="row">CPU</th><td>Intel Core i9-12900K</td></tr>
+              <tr><th scope="row">Memory</th><td>64 GB</td></tr>
+              <tr><th scope="row">GPUs</th><td>3x NVIDIA RTX A1000, 8 GB each, 24 GB total</td></tr>
+              <tr><th scope="row">Operating systems</th><td>Windows 11 Pro and Ubuntu 26.04.1 LTS, each on its own drive</td></tr>
+              <tr><th scope="row">Model</th><td>Qwen3-Coder 30B</td></tr>
+              <tr><th scope="row">Server</th><td>Ollama 0.40.19, identical version on both</td></tr>
+              <tr><th scope="row">Prompt</th><td>Fibonacci generation, temperature 0, 8k context</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Windows: fast one run, slow the next</h2>
+          <p>On Windows the same bench could not tell the same story twice. Generation speed swung from 8.0 to 53.3 tokens per second across runs, with a median of about 15, even though the work sat 98% on the GPUs. A median that wide is barely a median at all; any single run could land almost anywhere in that range. Stretching the context to 32k made it worse: 6.38 tokens per second, with part of the model spilling onto the CPU.</p>
+
+          <h2>Linux: the same split, without the penalty</h2>
+          <p>Booted into Ubuntu, the same box settled down. Warm runs came in at 63.65 and 63.98 tokens per second, 99% on the GPUs, which is about 4.3 times the Windows median. I also ran the same weights under llama.cpp on Linux: prompt processing at 1,358 tokens per second and generation at 69.0, plus or minus 2.9, tokens per second, a nose ahead of Ollama on the same system.</p>
+          <table>
+            <caption>Qwen3-Coder 30B generation, tokens per second</caption>
+            <thead>
+              <tr><th scope="col">Configuration</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Windows 11 Pro, Ollama, 8k context</th><td>median about 15, range 8.0 to 53.3, 98% GPU</td></tr>
+              <tr><th scope="row">Windows 11 Pro, Ollama, 32k context</th><td>6.38, with spill onto the CPU</td></tr>
+              <tr><th scope="row">Ubuntu 26.04.1, Ollama, 8k context</th><td>63.65 and 63.98 warm, 99% GPU</td></tr>
+              <tr><th scope="row">Ubuntu 26.04.1, llama.cpp, same weights</th><td>69.0 plus or minus 2.9 generation, 1,358 prompt processing</td></tr>
+            </tbody>
+          </table>
+          <p>My read of it: the layer split itself is not the problem. Splitting a model across three modest cards over PCIe costs something everywhere, but on Windows that cost arrived unpredictably and sometimes swamped the run, while under Linux the same split largely stops hurting. Same silicon, same model, same server version. Only the OS changed.</p>
+
+          <h2>The honest caveats</h2>
+          <p>Two, and they matter. First, the Linux figures come from short generations, and short generations run hot; I have not yet measured the rate a long generation settles to, so treat 64 as a warm short-run figure, not a promise about an hour of sustained output. Second, the Windows median hides as much as it says: the honest Windows result is the range, and the range is the problem. A machine that answers at 53 tokens per second on one run and 8 on the next is not a machine you can plan around.</p>
+          <p>What this settles for the lab: the BOXX does its model work on the Linux side. It keeps its Windows install, on its own drive, untouched. Dual boot earned its keep in one evening.</p>
+          <p>Method and sources: benches run 1 and 2 Dec 2026 on the BOXX APEXX S3 described above. Identical model and Ollama 0.40.19 build on both operating systems; speeds are server-reported generation rates. The full run record is kept in the lab&rsquo;s bench archive.</p>
+      </div>
+
+      <div class="giscus" data-mapping="specific" data-term="adboxx-linux-vs-windows-2026-12-02"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 10: 7900 XT FLUX KLEIN ============ -->
   <section class="page" id="page-rx-7900-xt-flux-klein-2026-11-27" aria-label="FLUX.3 Klein on the RX 7900 XT: Nine and a Half Seconds a Frame">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -2259,7 +2332,18 @@
 
       <p class="section-label">From the corner, newest first</p>
       <ul class="post-list">
-                                                              <li class="post-item">
+                                                                    <li class="post-item">
+        <div class="post-meta">
+          <span>2 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/adboxx-linux-vs-windows-2026-12-02">Same Box, New OS: ADBOXX Runs 4x Faster on Linux</a></h2>
+        <p>The lab&rsquo;s new BOXX workstation dual boots, so I benched the same model on both sides. Windows: a median of about 15 tokens per second, swinging wildly from run to run. Linux: 64 warm and steady. Same silicon, same model, only the OS changed.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>27 Nov 2026</span>
           <span class="status published">Published</span>
@@ -2464,6 +2548,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/adboxx-linux-vs-windows-2026-12-02": "page-adboxx-linux-vs-windows-2026-12-02",
       "/post/rx-7900-xt-flux-klein-2026-11-27": "page-rx-7900-xt-flux-klein-2026-11-27",
       "/post/blackwell-flux-klein-2026-11-27": "page-blackwell-flux-klein-2026-11-27",
       "/post/rx-580-flux-klein-2026-11-23": "page-rx-580-flux-klein-2026-11-23",
@@ -2495,6 +2580,7 @@
     };
     var navFor = {
       "page-home": "home",
+      "page-adboxx-linux-vs-windows-2026-12-02": "jacks-corner",
       "page-rx-7900-xt-flux-klein-2026-11-27": "jacks-corner",
       "page-blackwell-flux-klein-2026-11-27": "jacks-corner",
       "page-rx-580-flux-klein-2026-11-23": "jacks-corner",
