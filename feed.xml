@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Fritz Gets a New Brain: Qwen4 Earns the Seat</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/qwen4-earns-fritz-seat-2026-12-05.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/qwen4-earns-fritz-seat-2026-12-05.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Qwen4-35B-A3B took the full bench, the trust battery, and three supervised sessions in front of a live audience, then got promoted to Fritz’s brain. Sustained 35.3 tokens per second, perfect...</description>
+    </item>
     <item>
       <title>Same Box, New OS: ADBOXX Runs 4x Faster on Linux</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/adboxx-linux-vs-windows-2026-12-02.html</link>
