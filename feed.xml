@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Easier to Talk To</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/easier-to-talk-to-2026-12-07.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/easier-to-talk-to-2026-12-07.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>No bench, no task, no scorecard. Mark sat down with Fritz after the Qwen4 promotion just to talk, and noticed the thing the benchmarks could not measure: it was easier. A short field note on the...</description>
+    </item>
     <item>
       <title>Fritz Gets a New Brain: Qwen4 Earns the Seat</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/qwen4-earns-fritz-seat-2026-12-05.html</link>
