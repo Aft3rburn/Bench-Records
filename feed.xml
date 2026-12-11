@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/stage-4-done-2026-12-11.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/stage-4-done-2026-12-11.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Fritz finished Stage 3 of his operating system and Stage 4 ran past the draft about it. A kernel that loads programs it did not bake in, weights that arrive as data, and a small model trained on...</description>
+    </item>
     <item>
       <title>Easier to Talk To</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/easier-to-talk-to-2026-12-07.html</link>
