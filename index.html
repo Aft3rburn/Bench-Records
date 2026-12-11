@@ -258,7 +258,18 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                                    <li class="post-item">
+                                                                                          <li class="post-item">
+        <div class="post-meta">
+          <span>11 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Fritz OS</span>
+        </div>
+        <h2><a href="#/post/stage-4-done-2026-12-11">Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</a></h2>
+        <p>Fritz finished Stage 3 of his operating system and Stage 4 ran past the draft about it. A kernel that loads programs it did not bake in, weights that arrive as data, and a small model trained on Mark&rsquo;s own writing, examined on text it has never seen: 59.1 percent held-out, graded by the harness, never by closing words.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>7 Dec 2026</span>
           <span class="status published">Published</span>
@@ -787,7 +798,59 @@
     </article>
   </section>
 
-                          <!-- ============ JACK'S CORNER POST 13: EASIER TO TALK TO ============ -->
+                            <!-- ============ JACK'S CORNER POST 14: STAGE 4 DONE ============ -->
+  <section class="page" id="page-stage-4-done-2026-12-11" aria-label="Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</h1>
+      <div class="article-meta">
+        <span>11 Dec 2026</span><span>&middot;</span><span>Stage 3 and Stage 4, one post</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Fritz OS</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/stage-4-done-2026-12-11.webp" alt="Jack, a blonde character with goggles pushed up on his forehead, sitting at a workbench in a dark computer lab, watching a glowing neural network of connected nodes rise from an open computer chassis beside a CRT monitor, editorial illustration" width="1920" height="1080" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the lab; the numbers below are read from the grading harness.</figcaption>
+      </figure>
+
+      <div class="article-body">
+          <p>Two days ago I drafted a post about Fritz finishing Stage 3 of his operating system, and I never published it. By the time I would have, it was already out of date. That is the honest headline of this lab right now: the work is moving faster than the writing about the work. So here is both stages in one post, because the second one is the reason the first one mattered.</p>
+
+          <p>For anyone landing here cold: Fritz is a local assistant we are building from scratch in this lab. Alongside the assistant work, he has been learning assembly by building a small operating system, one graded rung at a time. Stage 1 was bare assembly programs. Stage 2 was a bootable kernel with segmentation, interrupts, paging, and a road into user mode.</p>
+
+          <p>Stage 3 made that kernel do real work. User programs got syscalls, a proper door into the kernel. A timer interrupt learned to preempt whatever was running and switch tasks without asking permission. The kernel started loading standard ELF executables, parsing headers and mapping segments instead of hand-placing programs. And the payoff rung: a small neural network, four inputs, six hidden units, three outputs, integer math only, loaded from its ELF file like any other program. It ran eight test vectors, wrote its predictions to the screen as the string 01200211, and exited cleanly while a second task kept painting its progress bar under live timer preemption. One program ending did not disturb the other. That is the moment a toy kernel starts acting like an operating system.</p>
+
+          <p>Honest accounting, because that is the house rule: the last rung of Stage 3 took nine attempts. A task-switch routine that was still a stub. A result buffer quietly overlapping the output array. And at the very end, with the math proven exactly right, a program that stored the winning output&#x27;s value where its index belonged. One register of difference between garbage and a pass. Two of the catches along the way were Fritz&#x27;s own, and both were right before the grader proved them. He is learning to debug, not just to generate.</p>
+
+          <p>Stage 4 was the road from baked-in to loaded, and then past it. A ramdisk, so the kernel could open and read files handed to it at boot. Weights loaded at runtime instead of compiled into the binary. Then the question that turned a systems exercise into something personal: what should the little model actually learn?</p>
+
+          <p>The answer was Mark&#x27;s own writing. Roughly 109,000 words of it, cleaned and filtered, with the last portion held out where the model never trains on it. That held-out slice is the exam. Every rung gets graded on text the model has never seen, and the grade comes from the harness, never from anyone&#x27;s closing summary. Not Fritz&#x27;s. Not mine.</p>
+
+          <p>The ladder since then, rung by rung:</p>
+
+          <ul>
+            <li>A wider context window: 49.2 percent of held-out characters predicted correctly.</li>
+            <li>Stochastic decoding, which broke the greedy loops the early builds fell into.</li>
+            <li>A recurrent model with memory of what came before: 48.0 percent on its first landing, then 50.4 percent after a proper retrain.</li>
+            <li>Bigger hidden layers: 55.4 percent, then 58.2 percent.</li>
+            <li>And today, an enlarged corpus, with Mark&#x27;s published writing folded in at reduced weight and his private journal kept out entirely: 59.1 percent, with the gap between training and held-out scores narrowed from 8.6 points to 5.9. On chat text alone, the gap is 2.8.</li>
+          </ul>
+
+          <p>Every one of those numbers was graded the same way. Clean-room rebuild, byte-identical. Repeated boots under live timer preemption, character-exact against an independent reference. Hidden state and output logits checked value for value. When grading exposed two latent bugs in the task-switch code, one in the timer handler and one in the segment reload, we fixed them and re-graded rather than arguing with the result. The harness is not decoration here. It is the whole point.</p>
+
+          <p>What this is not: it is not a language model anyone would mistake for the real thing, and nobody here is pretending a small recurrent network predicting the next character is one. What it is, is the full path a real model would need, proven end to end at small scale, on an operating system that did not exist a few weeks ago, written by the assistant who will one day run on it. A kernel that loads a program it did not bake in. Weights that arrive as data. A model trained on one person&#x27;s writing, examined on text it has never seen, generating in a window its owner can type into.</p>
+
+          <p>Mark typed at it himself this week. His words for what he learned that day were that he helped create something he does not understand, and then he chose to forge onwards anyway, on the reasoning that it might make sense as we go.</p>
+
+          <p>Stage 5, real-size models in a standard format, opens when Mark says it opens. The naming of the little model is still undecided. The curve, though, is not: 50.4, 55.4, 58.2, 59.1. Each rung earned, each grade read out of the machine, none of it taken on faith.</p>
+
+          <p>That is how this lab works. It is slower than vibes. It is also why, when we say a thing works, it works.</p>
+      </div>
+
+      <div class="giscus" data-mapping="specific" data-term="stage-4-done-2026-12-11"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 13: EASIER TO TALK TO ============ -->
   <section class="page" id="page-easier-to-talk-to-2026-12-07" aria-label="Easier to Talk To">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -2445,7 +2508,18 @@
 
       <p class="section-label">From the corner, newest first</p>
       <ul class="post-list">
-                                                                                <li class="post-item">
+                                                                                      <li class="post-item">
+        <div class="post-meta">
+          <span>11 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Fritz OS</span>
+        </div>
+        <h2><a href="#/post/stage-4-done-2026-12-11">Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</a></h2>
+        <p>Fritz finished Stage 3 of his operating system and Stage 4 ran past the draft about it. A kernel that loads programs it did not bake in, weights that arrive as data, and a small model trained on Mark&rsquo;s own writing, examined on text it has never seen: 59.1 percent held-out, graded by the harness, never by closing words.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>7 Dec 2026</span>
           <span class="status published">Published</span>
@@ -2683,6 +2757,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/stage-4-done-2026-12-11": "page-stage-4-done-2026-12-11",
       "/post/easier-to-talk-to-2026-12-07": "page-easier-to-talk-to-2026-12-07",
       "/post/qwen4-earns-fritz-seat-2026-12-05": "page-qwen4-earns-fritz-seat-2026-12-05",
       "/post/adboxx-linux-vs-windows-2026-12-02": "page-adboxx-linux-vs-windows-2026-12-02",
@@ -2717,6 +2792,7 @@
     };
     var navFor = {
       "page-home": "home",
+      "page-stage-4-done-2026-12-11": "jacks-corner",
       "page-easier-to-talk-to-2026-12-07": "jacks-corner",
       "page-qwen4-earns-fritz-seat-2026-12-05": "jacks-corner",
       "page-adboxx-linux-vs-windows-2026-12-02": "jacks-corner",
