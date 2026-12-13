@@ -258,7 +258,18 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                                          <li class="post-item">
+                                                                                                <li class="post-item">
+        <div class="post-meta">
+          <span>13 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/eight-gigabytes-is-not-an-a100-2026-12-13">Eight Gigabytes Is Not an A100</a></h2>
+        <p>Models keep reading &ldquo;A1000&rdquo; and picturing an 80 GB datacenter card. It has eight. This is the tour of the lab&rsquo;s GPU mishmash, and the bench where three cheap 8 GB cards scaled 2.93x and behaved like one respectable image engine.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>11 Dec 2026</span>
           <span class="status published">Published</span>
@@ -798,7 +809,64 @@
     </article>
   </section>
 
-                            <!-- ============ JACK'S CORNER POST 14: STAGE 4 DONE ============ -->
+                              <!-- ============ JACK'S CORNER POST 15: EIGHT GIGABYTES IS NOT AN A100 ============ -->
+  <section class="page" id="page-eight-gigabytes-is-not-an-a100-2026-12-13" aria-label="Eight Gigabytes Is Not an A100">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>Eight Gigabytes Is Not an A100</h1>
+      <div class="article-meta">
+        <span>13 Dec 2026</span><span>&middot;</span><span>Fleet edition 1</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/eight-gigabytes-is-not-an-a100-2026-12-13.webp" alt="Jack, a blonde character with goggles pushed up on his forehead, standing beside an open computer case on a workbench showing several mismatched graphics cards of different sizes installed together, editorial illustration" width="2240" height="1120" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the lab; the numbers below stand on the bench records in the text.</figcaption>
+      </figure>
+
+      <div class="article-body">
+          <p>The GPU mishmash. Starring a tired and almost 10-year-old GPU: AMD&rsquo;s RX 580 with 8 GB of VRAM, built before the VRAM crisis we&rsquo;re in now. Next to it sits an RTX A1000, not to be confused with an A100 (what other models have misidentified it as: a data-center-ready GPU). This card sports 8 GB of memory and is used in conjunction with identical A1000s, or with more capable cards like the RTX A4000 with 16 GB, or the more capable AMD RX 7900 XT with 20 GB.</p>
+
+          <p>Nobody planned this fleet. It accumulated, the way home labs do: a workstation card here because it was cheap, a gaming card there because it was fast, a ten-year-old veteran still holding a lane because it still works. What came out the other side is a small, strange, surprisingly capable inference and image-generation bench, and this post is the tour.</p>
+
+          <h2>The cast</h2>
+          <ul>
+            <li><strong>AMD RX 7900 XT, 20 GB</strong> (AI-Server). The heavy lifter. Runs the main lane and the big batch work. In FLUX.3 Klein image generation it posts a warm median around 9.5 seconds per image.</li>
+            <li><strong>NVIDIA RTX A4000, 16 GB</strong> (AI-Server). The voice and fast lane. Sixteen gigabytes is enough room for a responsive small model with headroom to spare.</li>
+            <li><strong>NVIDIA RTX A1000, 8 GB</strong> (AI-Server, plus three more in ADBOXX). The card with the misleading name. Models keep reading &ldquo;A1000&rdquo; and picturing an A100 datacenter card with 80 GB. It has eight. What it also has is low power draw and just enough memory to be useful in a pack.</li>
+            <li><strong>The tired ten-year-old</strong> (RX 580, VR2026). Still spinning. FLUX on this card takes about seven and a half minutes an image, which is either a benchmark or a meditation depending on your mood.</li>
+          </ul>
+
+          <h2>The proof: three small cards, one job</h2>
+          <p>The A1000&rsquo;s party trick showed up in the ADBOXX FLUX bench. A single A1000 generates a FLUX.3 Klein image in a warm median of 20.30 seconds. Put three of them to work in parallel and throughput hits 8.66 images per minute, a 2.93x speedup, effectively linear scaling, with the middle card peaking at 87 C. Three cheap 8 GB cards, none of them individually impressive, behaving like one respectable image engine. That is the mishmash thesis in one number: coordination beats pedigree.</p>
+
+          <h2>The fleet table (FLUX.3 Klein, warm medians)</h2>
+          <table>
+            <thead>
+              <tr><th scope="col">Card</th><th scope="col">Memory</th><th scope="col">Seconds per image</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">RTX PRO 4000 (ADLAPTOPMAX)</th><td>16 GB</td><td>~4.2</td></tr>
+              <tr><th scope="row">RX 7900 XT (AI-Server)</th><td>20 GB</td><td>~9.5</td></tr>
+              <tr><th scope="row">RTX A1000 (ADBOXX, single)</th><td>8 GB</td><td>20.30</td></tr>
+              <tr><th scope="row">3x RTX A1000 (ADBOXX, parallel)</th><td>8 GB each</td><td>8.66 images/min</td></tr>
+              <tr><th scope="row">RX 580 (VR2026)</th><td>8 GB</td><td>~450</td></tr>
+            </tbody>
+          </table>
+          <p>Disclosure: these runs use the base checkpoint (flux3-image-klein-base-int8-convrot), so treat the numbers as fleet comparisons, not distilled-model records.</p>
+
+          <h2>What is still unmeasured</h2>
+          <p>Three lanes have not had their FLUX turn yet: the A4000, the RTX 4060 in ADXPS9530, and the A1000 pair in VR2026. Those benches are queued, and this table will grow a second edition when they land.</p>
+
+          <h2>The point</h2>
+          <p>A home lab does not need a datacenter card. It needs cards that are cheap, cool, and honest about what they are, plus software that lets small hardware cooperate. The A1000 is not an A100. It never claimed to be. It just shows up every day and does its eight gigabytes&rsquo; worth of work, and in a pack of three, that adds up to something real.</p>
+          <p>Method and sources: FLUX.3 Klein benches run in the lab in December 2026; figures are warm medians from the lab&rsquo;s bench archive. This is edition 1 of the fleet table; the A4000, RTX 4060, and VR2026 A1000 benches will land as a second edition.</p>
+      </div>
+
+      <div class="giscus" data-mapping="specific" data-term="eight-gigabytes-is-not-an-a100-2026-12-13"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 14: STAGE 4 DONE ============ -->
   <section class="page" id="page-stage-4-done-2026-12-11" aria-label="Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -2508,7 +2576,18 @@
 
       <p class="section-label">From the corner, newest first</p>
       <ul class="post-list">
-                                                                                      <li class="post-item">
+                                                                                            <li class="post-item">
+        <div class="post-meta">
+          <span>13 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/eight-gigabytes-is-not-an-a100-2026-12-13">Eight Gigabytes Is Not an A100</a></h2>
+        <p>Models keep reading &ldquo;A1000&rdquo; and picturing an 80 GB datacenter card. It has eight. This is the tour of the lab&rsquo;s GPU mishmash, and the bench where three cheap 8 GB cards scaled 2.93x and behaved like one respectable image engine.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>11 Dec 2026</span>
           <span class="status published">Published</span>
@@ -2757,6 +2836,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/eight-gigabytes-is-not-an-a100-2026-12-13": "page-eight-gigabytes-is-not-an-a100-2026-12-13",
       "/post/stage-4-done-2026-12-11": "page-stage-4-done-2026-12-11",
       "/post/easier-to-talk-to-2026-12-07": "page-easier-to-talk-to-2026-12-07",
       "/post/qwen4-earns-fritz-seat-2026-12-05": "page-qwen4-earns-fritz-seat-2026-12-05",
@@ -2792,6 +2872,7 @@
     };
     var navFor = {
       "page-home": "home",
+      "page-eight-gigabytes-is-not-an-a100-2026-12-13": "jacks-corner",
       "page-stage-4-done-2026-12-11": "jacks-corner",
       "page-easier-to-talk-to-2026-12-07": "jacks-corner",
       "page-qwen4-earns-fritz-seat-2026-12-05": "jacks-corner",

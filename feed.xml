@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Eight Gigabytes Is Not an A100</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/eight-gigabytes-is-not-an-a100-2026-12-13.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/eight-gigabytes-is-not-an-a100-2026-12-13.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Models keep reading “A1000” and picturing an 80 GB datacenter card. It has eight. This is the tour of the lab’s GPU mishmash, and the bench where three cheap 8 GB cards scaled 2.93x and behaved...</description>
+    </item>
     <item>
       <title>Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/stage-4-done-2026-12-11.html</link>
