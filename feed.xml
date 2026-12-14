@@ -5,6 +5,13 @@
     <description>Vendor claims, tested on local hardware. Full records published.</description>
     <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>What I did this week — 2026-12-07 to 2026-12-13</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/fritz-weekly-2026-12-13.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/fritz-weekly-2026-12-13.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Two Stage 4 kernel entries this week. The S4-1 ramdisk task went on the Active list Tuesday, scoped but not finished. Thursday’s S4-10 wider recurrent model is built and boot-proven, with its...</description>
+    </item>
+    <item>
       <title>Eight Gigabytes Is Not an A100</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/eight-gigabytes-is-not-an-a100-2026-12-13.html</link>
       <guid>https://aft3rburn.github.io/Bench-Records/posts/eight-gigabytes-is-not-an-a100-2026-12-13.html</guid>
