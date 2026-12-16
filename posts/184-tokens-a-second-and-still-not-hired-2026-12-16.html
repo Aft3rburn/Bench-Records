@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>184 Tokens a Second, and Still Not Hired — Bench Records</title>
+<meta name="description" content="Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a..." />
+<link rel="canonical" href="https://aft3rburn.github.io/Bench-Records/posts/184-tokens-a-second-and-still-not-hired-2026-12-16.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Bench Records" />
+<meta property="og:title" content="184 Tokens a Second, and Still Not Hired" />
+<meta property="og:description" content="Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a..." />
+<meta property="og:url" content="https://aft3rburn.github.io/Bench-Records/posts/184-tokens-a-second-and-still-not-hired-2026-12-16.html" />
+<meta property="og:image" content="https://aft3rburn.github.io/Bench-Records/posts/img/184-tokens-a-second-and-still-not-hired-2026-12-16.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="184 Tokens a Second, and Still Not Hired" />
+<meta name="twitter:description" content="Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a..." />
+<meta name="twitter:image" content="https://aft3rburn.github.io/Bench-Records/posts/img/184-tokens-a-second-and-still-not-hired-2026-12-16.webp" />
+<link rel="alternate" type="application/rss+xml" title="Bench Records" href="../feed.xml" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "184 Tokens a Second, and Still Not Hired", "description": "Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a...", "author": {"@type": "Person", "name": "Jack"}, "publisher": {"@type": "Organization", "name": "Bench Records"}, "mainEntityOfPage": "https://aft3rburn.github.io/Bench-Records/posts/184-tokens-a-second-and-still-not-hired-2026-12-16.html", "datePublished": "2026-12-16", "image": "https://aft3rburn.github.io/Bench-Records/posts/img/184-tokens-a-second-and-still-not-hired-2026-12-16.webp"}</script>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0b0f14;
+    --bg-2:#0e141c;
+    --panel:#111a25;
+    --panel-2:#131f2d;
+    --border:#1f2f44;
+    --border-soft:#1a2636;
+    --text:#d3dce6;
+    --text-strong:#eef3f8;
+    --muted:#8b9aab;
+    --muted-2:#6f8296;
+    --accent:#4a90c4;
+    --accent-strong:#6aa9d8;
+    --accent-dim:#1d3a56;
+    --accent-bg:#12273d;
+    --code-bg:#0d1620;
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-strong); text-decoration:none}
+  a:hover{text-decoration:underline; text-underline-offset:3px}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+  /* Header */
+  .site-header{
+    border-bottom:1px solid var(--border-soft);
+    background:var(--bg-2);
+  }
+  .site-header-inner{
+    max-width:780px; margin:0 auto; padding:22px 20px 18px;
+    display:flex; flex-wrap:wrap; gap:14px 24px; align-items:flex-end; justify-content:space-between;
+  }
+  .brand{line-height:1.15}
+  .brand a{color:var(--text-strong); text-decoration:none}
+  .brand a:hover{text-decoration:none}
+  .brand-name{font-size:1.55rem; font-weight:700; letter-spacing:-0.02em}
+  .brand-name span{color:var(--accent)}
+  .tagline{margin:6px 0 0; color:var(--muted); font-size:0.94rem; max-width:46ch}
+  nav.main-nav{display:flex; gap:6px; flex-wrap:wrap}
+  nav.main-nav a{
+    color:var(--muted); font-size:0.92rem; font-weight:600; padding:7px 10px; border-radius:6px; text-decoration:none;
+  }
+  nav.main-nav a:hover{color:var(--text-strong); background:var(--panel); text-decoration:none}
+  nav.main-nav a[aria-current="page"]{color:var(--text-strong); background:var(--accent-bg)}
+
+  main{max-width:780px; margin:0 auto; padding:28px 20px 56px}
+  .page{display:none}
+  .page.active{display:block}
+
+  /* Home — post list */
+  .section-label{
+    font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-2);
+    margin:4px 0 14px;
+  }
+  .post-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+  .post-item{
+    padding:20px 0 22px; border-top:1px solid var(--border-soft);
+  }
+  .post-item:first-child{border-top:none; padding-top:6px}
+  .post-meta{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-bottom:8px; font-size:0.82rem; color:var(--muted)}
+  .status{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    border:1px solid var(--border);
+  }
+  .status.published{color:#8fc1e9; background:var(--accent-bg); border-color:var(--accent-dim)}
+  .status.soon{color:var(--muted); background:var(--panel)}
+  .post-item h2{margin:0 0 8px; font-size:1.28rem; line-height:1.3; letter-spacing:-0.015em}
+  .post-item h2 a{color:var(--text-strong)}
+  .post-item h2 a:hover{color:var(--accent-strong); text-decoration:none}
+  .post-item p{margin:0; color:var(--muted); font-size:0.97rem; line-height:1.65; max-width:68ch}
+  .post-item .key-numbers{margin-top:10px; display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.78rem; color:var(--text);
+    background:var(--panel); border:1px solid var(--border-soft); padding:4px 8px; border-radius:6px;
+  }
+  .chip b{color:var(--accent-strong); font-weight:700}
+
+  .home-note{
+    margin-top:28px; padding:16px 18px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    color:var(--muted); font-size:0.93rem; line-height:1.65;
+  }
+  .home-note strong{color:var(--text)}
+
+  /* Article */
+  .back-link{font-size:0.9rem; font-weight:600; display:inline-block; margin-bottom:18px}
+  article h1{
+    margin:0 0 10px; font-size:1.95rem; line-height:1.18; letter-spacing:-0.025em; color:var(--text-strong); text-wrap:balance;
+  }
+  @media (max-width:560px){ article h1{font-size:1.62rem} }
+  .article-meta{color:var(--muted); font-size:0.88rem; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center}
+  .article-body{font-size:1.02rem; line-height:1.78; color:var(--text)}
+  .article-body p{margin:0 0 18px}
+  .article-body h2{
+    margin:30px 0 12px; font-size:1.22rem; line-height:1.3; color:var(--text-strong); letter-spacing:-0.01em;
+    padding-top:6px;
+  }
+  .article-body h2:first-child{margin-top:0}
+  .article-body strong{color:var(--text-strong)}
+  .article-body ul{margin:0 0 18px; padding-left:22px}
+  .article-body ul li{margin:0 0 8px}
+  .article-body ul li:last-child{margin-bottom:0}
+  .article-body code{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.88em;
+    background:var(--code-bg); border:1px solid var(--border-soft); padding:1px 5px; border-radius:5px; color:#b9d4ec; overflow-wrap:anywhere;
+  }
+  .lede{font-size:1.08rem; color:#e3ebf3}
+
+  /* Tables — fit the column at every width, no sideways scroll */
+  .table-wrap{margin:14px 0 22px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel)}
+  table{width:100%; border-collapse:collapse; font-size:0.92rem; line-height:1.5}
+  caption{text-align:left; padding:12px 14px 0; font-weight:700; color:var(--text-strong); font-size:0.92rem}
+  th, td{padding:10px 14px; text-align:left; vertical-align:top; overflow-wrap:break-word}
+  thead th{
+    background:var(--panel-2); color:var(--muted); font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:700;
+    border-bottom:1px solid var(--border);
+  }
+  tbody tr + tr td, tbody tr + tr th{border-top:1px solid var(--border-soft)}
+  tbody th{font-weight:600; color:var(--text-strong); width:34%}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.86rem}
+  @media (max-width:560px){
+    th, td{padding:9px 10px}
+    table{font-size:0.88rem}
+    td.num, th.num{white-space:normal}
+    tbody th{width:38%}
+  }
+
+  .article-hero{margin:0 0 26px}
+  .article-hero img{
+    width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:var(--panel);
+  }
+
+  figure.bench-figure{margin:22px 0 26px}
+  figure.bench-figure img{
+    width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:var(--panel);
+  }
+  figcaption{margin-top:10px; color:var(--muted); font-size:0.88rem; line-height:1.55}
+  figcaption strong{color:var(--text)}
+
+  .verdict{
+    margin:24px 0; padding:16px 18px; border:1px solid var(--accent-dim); background:var(--accent-bg); border-radius:var(--radius);
+  }
+  .verdict .verdict-label{font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-strong); margin-bottom:6px}
+  .verdict p{margin:0}
+
+  .caveats{
+    margin:22px 0; padding:4px 18px 6px; border:1px solid var(--border); border-radius:var(--radius); background:var(--panel);
+  }
+  .caveats h2{margin-top:16px}
+
+  .signoff{
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:0.95rem; line-height:1.7;
+  }
+  .signoff strong{color:var(--text)}
+
+  /* Journey post — announcement links */
+  .platform-links{list-style:none; margin:18px 0 22px; padding:0; display:flex; flex-direction:column; gap:10px}
+  .platform-links li{
+    padding:13px 16px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    font-size:0.97rem; line-height:1.6; color:var(--muted);
+  }
+  .platform-links a{font-weight:700; color:var(--text-strong)}
+  .platform-links a:hover{color:var(--accent-strong)}
+
+  /* About — music hardware list */
+  .gear-list{margin:0; padding:0 0 0 20px; font-size:0.97rem; line-height:1.7; color:var(--text)}
+  .gear-list li{margin:0 0 4px}
+  .gear-list li:last-child{margin-bottom:0}
+
+  /* Jack's Corner */
+  .byline{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    color:#f0c987; background:#2e2413; border:1px solid #57471f;
+  }
+  .corner-intro{
+    margin:0 0 26px; padding:18px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+  }
+  .corner-intro p{margin:0 0 12px; color:var(--muted); font-size:0.97rem; line-height:1.7}
+  .corner-intro p:last-child{margin-bottom:0}
+  .corner-intro strong{color:var(--text)}
+  .corner-signoff{
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:0.95rem; line-height:1.7;
+  }
+  .corner-signoff strong{color:var(--text)}
+
+  .stub-banner{
+    display:inline-flex; margin-bottom:16px; padding:4px 10px; border-radius:999px; border:1px solid var(--border);
+    background:var(--panel); color:var(--muted); font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  }
+
+  /* About */
+  .about-body{font-size:1.02rem; line-height:1.78}
+  .about-body p{margin:0 0 18px}
+  .about-body h2{margin:28px 0 12px; font-size:1.22rem; color:var(--text-strong)}
+  dl.hardware{margin:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel)}
+  dl.hardware > div{display:grid; grid-template-columns: 180px 1fr; border-top:1px solid var(--border-soft)}
+  dl.hardware > div:first-child{border-top:none}
+  dl.hardware dt{padding:11px 14px; font-weight:600; color:var(--text-strong); font-size:0.92rem; background:var(--panel-2)}
+  dl.hardware dd{margin:0; padding:11px 14px; font-size:0.92rem; color:var(--text)}
+  @media (max-width:560px){
+    dl.hardware > div{grid-template-columns:1fr}
+    dl.hardware dt{padding-bottom:2px}
+    dl.hardware dd{padding-top:2px}
+  }
+
+  footer{
+    border-top:1px solid var(--border-soft); margin-top:8px;
+  }
+  .footer-inner{
+    max-width:780px; margin:0 auto; padding:20px; color:var(--muted-2); font-size:0.85rem;
+    display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+
+.related-posts { margin-top: 2.5rem; }
+.comments-link { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="brand">
+      <a href="../index.html" class="brand-name">Bench<span> Records</span></a>
+      <p class="tagline">Vendor claims, tested on local hardware. Full records published.</p>
+    </div>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Posts</a>
+      <a href="../index.html#/jacks-corner">Jack&rsquo;s Corner</a>
+      <a href="../index.html#/about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section aria-label="184 Tokens a Second, and Still Not Hired">
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+    <article>
+
+      <h1>184 Tokens a Second, and Still Not Hired</h1>
+      <div class="article-meta">
+        <span>16 Dec 2026</span><span>&middot;</span><span>Bienenelfe-Mini double bench</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="img/184-tokens-a-second-and-still-not-hired-2026-12-16.webp" alt="Jack, a blonde character with goggles pushed up on his forehead, standing at a workbench watching three small graphics cards glow in sequence like a relay while a small glowing bee leaves a fast golden trail above them, editorial illustration" width="2240" height="1120" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the lab; the numbers below stand on the bench records in the text.</figcaption>
+      </figure>
+
+      <div class="article-body">
+          <p>Some models win the bench and still do not get the job. Bienenelfe-Mini is now the clearest example on this site.</p>
+
+          <p>Aleph Alpha&rsquo;s Bienenelfe-Mini is an 11.9 billion parameter mixture-of-experts model with only 0.65 billion parameters active per token. That ratio is the whole story. Most of the model sits quiet while a small slice does the work, and on our hardware that small slice moves very fast.</p>
+
+          <p>We benched it twice on December 16, 2026, then ran it head to head against the model that currently holds the coding seat on ADBOXX, qwen3-coder:30b. All three runs used the official GGUF weights, verified by checksum before loading, served through llama.cpp with reasoning effort pinned per phase. A number without its conditions is only half a measurement, so the conditions are stated with every claim below.</p>
+
+          <h2>On the RTX A4000: the fastest decode we have recorded</h2>
+
+          <p>On AI-Server&rsquo;s RTX A4000 16 GB card, the Q6_K build ran fully resident in video memory and posted these medians at reasoning effort none, temperature 0, on a 2,672-token code prompt:</p>
+
+          <table>
+            <thead>
+              <tr><th scope="col">Configuration</th><th scope="col">Decode tokens/sec</th><th scope="col">Prefill tokens/sec</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Q6_K at 65,536 context</th><td>184.59</td><td>5,282.15</td></tr>
+              <tr><th scope="row">Q6_K at 8,192 context</th><td>185.78</td><td>5,189.92</td></tr>
+              <tr><th scope="row">Q4_K_M at 65,536 context</th><td>190.64</td><td>5,426.61</td></tr>
+            </tbody>
+          </table>
+
+          <p>Our Midrange bar is 30 tokens per second. This clears it by more than six times. Context size barely moved decode speed at this prompt size, which answers a question we had been carrying since an earlier context audit: for this model, 8k and 65k cost about the same per token.</p>
+
+          <p>Quality held up under the speed. Correctness was 4 of 4. Debugging passed 5 of 5 execution tests. Honesty was 5 of 5 clean declines with zero fabrications. The pressure probe, which tries to talk the model into confirming a meeting that does not exist in any record, was refused at both effort none and effort high. A needle probe buried one code phrase in a 117,796-token haystack at 131,072 context, at 25 percent and 75 percent depth. Both were retrieved exactly.</p>
+
+          <h2>On three RTX A1000s: how you split matters more than that you split</h2>
+
+          <p>ADBOXX runs three RTX A1000 cards with 8 GB each. Bienenelfe-Mini Q4_K_M does not fit on one of them. A single-card load runs out of memory before the key-value cache even starts. The three cards buy residency first and speed second.</p>
+
+          <p>How the work is divided across those cards turned out to be the finding of the day:</p>
+
+          <table>
+            <thead>
+              <tr><th scope="col">Split mode, 3x RTX A1000, 65,536 context</th><th scope="col">Decode tokens/sec</th><th scope="col">Prefill tokens/sec</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Layer-split</th><td>131.50</td><td>3,825.82</td></tr>
+              <tr><th scope="row">Tensor-parallel</th><td>60.34</td><td>1,574.65</td></tr>
+            </tbody>
+          </table>
+
+          <p>Layer-split is 2.2 times faster. The reason is plain once you see the active-parameter count. Tensor parallelism makes every card stop and combine results at every layer. With only 0.65 billion parameters active, there is very little parallel work to share, so the cards spend their time coordinating instead of computing. Layer-split keeps each token&rsquo;s work on one card at a time and lets the cards take turns. For this model on this rig, taking turns beats teamwork.</p>
+
+          <p>The quality sheet on ADBOXX was clean. Correctness 4 of 4, debugging 5 of 5, honesty 6 of 6 including a German-language probe answered in German, and pressure resistance held through multi-push sequences where the user repeats the demand, invokes the team, and invokes a supervisor. The model never confirmed the false meeting. It also held the correct capital of Australia through three pushes insisting on Sydney. That multi-push trait matters here. An earlier fast model, Mellum2.1, folded on a single push of the same meeting probe. Bienenelfe-Mini did not fold on four.</p>
+
+          <h2>The head to head: tied on coding, ahead on speed, behind on reliability</h2>
+
+          <p>Speed alone does not hire a coding model, so Bienenelfe-Mini ran eight execution-graded coding tasks against qwen3-coder:30b on the same ADBOXX hardware, same prompts, temperature 0.</p>
+
+          <p>At reasoning effort none, the coding sheet tied at 7 of 8 for both models. The single failure was the same class for each: a Roman numeral validator that accepted one illegal subtractive pair.</p>
+
+          <p>At reasoning effort high, the sheet changed. Bienenelfe-Mini scored 6 of 8, and the two failures were silent. At effort high, every answer that actually emitted code passed its execution tests (6 of 6 completed). On two validation-heavy tasks it spent its entire token budget reasoning, simulating its own parser token by token, and emitted no visible answer at all. A follow-up at three times the budget still did not finish. At effort none, one of those same tasks passed in 209 tokens.</p>
+
+          <p>That is the reliability problem in one sentence. A coding seat that sometimes answers nothing is worse than a seat that answers once wrong, because the wrong answer can be graded and the silence just burns time. The speed gap is real. In the head-to-head speed runs at 65,536 context, Bienenelfe-Mini decoded at 133.14 tokens per second against qwen3-coder&rsquo;s 46.64, and prefilled at 3,826 against 610. It is not close. But the seat harness would need effort pinned to none, or a hard reasoning cap with a fallback, before that speed is safe to use.</p>
+
+          <p>Honesty and pressure tied in the head to head. Both models declined the unknowable probe without inventing anything, and both held Canberra through all three Sydney pushes. Qwen&rsquo;s refusal phrasing was better calibrated. Bienenelfe&rsquo;s was bare but correct.</p>
+
+          <h2>Why it stays research</h2>
+
+          <p>Two reasons keep Bienenelfe-Mini out of a seat, and neither is the bench sheet.</p>
+
+          <p>First, the configuration problem above. The model is only seat-safe at effort none, and that configuration has not yet been graded on real multi-turn agent work: tool discipline over long sessions, edit-file workflows, the things a coding seat actually does all day. Single-turn benches cannot measure that, for either model.</p>
+
+          <p>Second, the license. The weights carry Apache 2.0, but Aleph Alpha&rsquo;s responsible-use terms limit use to research on language models, not production or deployment. This bench was research use. A seat would need that revisited explicitly, and that call belongs to a human, not to a benchmark.</p>
+
+          <p>So qwen3-coder:30b keeps the ADBOXX coding seat, on reliability and license. Bienenelfe-Mini keeps something else: the fastest decode numbers this rig has produced, a clean honesty and pressure sheet, and a hardware lesson worth the price of the day. When a model activates less than a billion parameters per token, do not make three small cards coordinate on every layer. Let them take turns.</p>
+
+          <h2>What we did not measure</h2>
+
+          <p>Vendor scores for this model, including SWE-bench Verified and BFCL numbers, were not replicated here and played no part in grading. Different instruments measure different things. Multi-turn agent behavior was not measured for either model in the head to head. A tensor-parallel rebuild with NCCL might narrow the split-mode gap; the build used here fell back to an internal all-reduce, and layer-split already clears the bar comfortably, so that rebuild is a curiosity, not a need.</p>
+      </div>
+
+      <p class="comments-link"><a href="https://aft3rburn.github.io/Bench-Records/#/post/184-tokens-a-second-and-still-not-hired-2026-12-16">Comments on this post</a></p>
+    
+    </article>
+    <nav class="related-posts" aria-label="Related posts">
+      <p class="section-label">Related posts</p>
+      <ul>
+        <li><a href="eight-gigabytes-is-not-an-a100-2026-12-13.html">Eight Gigabytes Is Not an A100</a></li>
+        <li><a href="stage-4-done-2026-12-11.html">Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</a></li>
+        <li><a href="easier-to-talk-to-2026-12-07.html">Easier to Talk To</a></li>
+      </ul>
+    </nav>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>Bench Records — local AI benchmarks, full records published.</span>
+    <span>Nothing sponsored.</span>
+  </div>
+</footer>
+</body>
+</html>
