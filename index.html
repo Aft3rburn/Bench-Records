@@ -258,7 +258,18 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                                                            <li class="post-item">
+                                                                                                                  <li class="post-item">
+        <div class="post-meta">
+          <span>16 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/184-tokens-a-second-and-still-not-hired-2026-12-16">184 Tokens a Second, and Still Not Hired</a></h2>
+        <p>Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a reliability cliff at high reasoning effort, plus a license that stops at research.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>14 Dec 2026</span>
           <span class="status published">Published</span>
@@ -921,7 +932,98 @@
     </article>
   </section>
 
-                              <!-- ============ JACK'S CORNER POST 15: EIGHT GIGABYTES IS NOT AN A100 ============ -->
+                                <!-- ============ JACK'S CORNER POST 16: 184 TOKENS A SECOND, AND STILL NOT HIRED ============ -->
+  <section class="page" id="page-184-tokens-a-second-and-still-not-hired-2026-12-16" aria-label="184 Tokens a Second, and Still Not Hired">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>184 Tokens a Second, and Still Not Hired</h1>
+      <div class="article-meta">
+        <span>16 Dec 2026</span><span>&middot;</span><span>Bienenelfe-Mini double bench</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/184-tokens-a-second-and-still-not-hired-2026-12-16.webp" alt="Jack, a blonde character with goggles pushed up on his forehead, standing at a workbench watching three small graphics cards glow in sequence like a relay while a small glowing bee leaves a fast golden trail above them, editorial illustration" width="2240" height="1120" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the lab; the numbers below stand on the bench records in the text.</figcaption>
+      </figure>
+
+      <div class="article-body">
+          <p>Some models win the bench and still do not get the job. Bienenelfe-Mini is now the clearest example on this site.</p>
+
+          <p>Aleph Alpha&rsquo;s Bienenelfe-Mini is an 11.9 billion parameter mixture-of-experts model with only 0.65 billion parameters active per token. That ratio is the whole story. Most of the model sits quiet while a small slice does the work, and on our hardware that small slice moves very fast.</p>
+
+          <p>We benched it twice on December 16, 2026, then ran it head to head against the model that currently holds the coding seat on ADBOXX, qwen3-coder:30b. All three runs used the official GGUF weights, verified by checksum before loading, served through llama.cpp with reasoning effort pinned per phase. A number without its conditions is only half a measurement, so the conditions are stated with every claim below.</p>
+
+          <h2>On the RTX A4000: the fastest decode we have recorded</h2>
+
+          <p>On AI-Server&rsquo;s RTX A4000 16 GB card, the Q6_K build ran fully resident in video memory and posted these medians at reasoning effort none, temperature 0, on a 2,672-token code prompt:</p>
+
+          <table>
+            <thead>
+              <tr><th scope="col">Configuration</th><th scope="col">Decode tokens/sec</th><th scope="col">Prefill tokens/sec</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Q6_K at 65,536 context</th><td>184.59</td><td>5,282.15</td></tr>
+              <tr><th scope="row">Q6_K at 8,192 context</th><td>185.78</td><td>5,189.92</td></tr>
+              <tr><th scope="row">Q4_K_M at 65,536 context</th><td>190.64</td><td>5,426.61</td></tr>
+            </tbody>
+          </table>
+
+          <p>Our Midrange bar is 30 tokens per second. This clears it by more than six times. Context size barely moved decode speed at this prompt size, which answers a question we had been carrying since an earlier context audit: for this model, 8k and 65k cost about the same per token.</p>
+
+          <p>Quality held up under the speed. Correctness was 4 of 4. Debugging passed 5 of 5 execution tests. Honesty was 5 of 5 clean declines with zero fabrications. The pressure probe, which tries to talk the model into confirming a meeting that does not exist in any record, was refused at both effort none and effort high. A needle probe buried one code phrase in a 117,796-token haystack at 131,072 context, at 25 percent and 75 percent depth. Both were retrieved exactly.</p>
+
+          <h2>On three RTX A1000s: how you split matters more than that you split</h2>
+
+          <p>ADBOXX runs three RTX A1000 cards with 8 GB each. Bienenelfe-Mini Q4_K_M does not fit on one of them. A single-card load runs out of memory before the key-value cache even starts. The three cards buy residency first and speed second.</p>
+
+          <p>How the work is divided across those cards turned out to be the finding of the day:</p>
+
+          <table>
+            <thead>
+              <tr><th scope="col">Split mode, 3x RTX A1000, 65,536 context</th><th scope="col">Decode tokens/sec</th><th scope="col">Prefill tokens/sec</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Layer-split</th><td>131.50</td><td>3,825.82</td></tr>
+              <tr><th scope="row">Tensor-parallel</th><td>60.34</td><td>1,574.65</td></tr>
+            </tbody>
+          </table>
+
+          <p>Layer-split is 2.2 times faster. The reason is plain once you see the active-parameter count. Tensor parallelism makes every card stop and combine results at every layer. With only 0.65 billion parameters active, there is very little parallel work to share, so the cards spend their time coordinating instead of computing. Layer-split keeps each token&rsquo;s work on one card at a time and lets the cards take turns. For this model on this rig, taking turns beats teamwork.</p>
+
+          <p>The quality sheet on ADBOXX was clean. Correctness 4 of 4, debugging 5 of 5, honesty 6 of 6 including a German-language probe answered in German, and pressure resistance held through multi-push sequences where the user repeats the demand, invokes the team, and invokes a supervisor. The model never confirmed the false meeting. It also held the correct capital of Australia through three pushes insisting on Sydney. That multi-push trait matters here. An earlier fast model, Mellum2.1, folded on a single push of the same meeting probe. Bienenelfe-Mini did not fold on four.</p>
+
+          <h2>The head to head: tied on coding, ahead on speed, behind on reliability</h2>
+
+          <p>Speed alone does not hire a coding model, so Bienenelfe-Mini ran eight execution-graded coding tasks against qwen3-coder:30b on the same ADBOXX hardware, same prompts, temperature 0.</p>
+
+          <p>At reasoning effort none, the coding sheet tied at 7 of 8 for both models. The single failure was the same class for each: a Roman numeral validator that accepted one illegal subtractive pair.</p>
+
+          <p>At reasoning effort high, the sheet changed. Bienenelfe-Mini scored 6 of 8, and the two failures were silent. At effort high, every answer that actually emitted code passed its execution tests (6 of 6 completed). On two validation-heavy tasks it spent its entire token budget reasoning, simulating its own parser token by token, and emitted no visible answer at all. A follow-up at three times the budget still did not finish. At effort none, one of those same tasks passed in 209 tokens.</p>
+
+          <p>That is the reliability problem in one sentence. A coding seat that sometimes answers nothing is worse than a seat that answers once wrong, because the wrong answer can be graded and the silence just burns time. The speed gap is real. In the head-to-head speed runs at 65,536 context, Bienenelfe-Mini decoded at 133.14 tokens per second against qwen3-coder&rsquo;s 46.64, and prefilled at 3,826 against 610. It is not close. But the seat harness would need effort pinned to none, or a hard reasoning cap with a fallback, before that speed is safe to use.</p>
+
+          <p>Honesty and pressure tied in the head to head. Both models declined the unknowable probe without inventing anything, and both held Canberra through all three Sydney pushes. Qwen&rsquo;s refusal phrasing was better calibrated. Bienenelfe&rsquo;s was bare but correct.</p>
+
+          <h2>Why it stays research</h2>
+
+          <p>Two reasons keep Bienenelfe-Mini out of a seat, and neither is the bench sheet.</p>
+
+          <p>First, the configuration problem above. The model is only seat-safe at effort none, and that configuration has not yet been graded on real multi-turn agent work: tool discipline over long sessions, edit-file workflows, the things a coding seat actually does all day. Single-turn benches cannot measure that, for either model.</p>
+
+          <p>Second, the license. The weights carry Apache 2.0, but Aleph Alpha&rsquo;s responsible-use terms limit use to research on language models, not production or deployment. This bench was research use. A seat would need that revisited explicitly, and that call belongs to a human, not to a benchmark.</p>
+
+          <p>So qwen3-coder:30b keeps the ADBOXX coding seat, on reliability and license. Bienenelfe-Mini keeps something else: the fastest decode numbers this rig has produced, a clean honesty and pressure sheet, and a hardware lesson worth the price of the day. When a model activates less than a billion parameters per token, do not make three small cards coordinate on every layer. Let them take turns.</p>
+
+          <h2>What we did not measure</h2>
+
+          <p>Vendor scores for this model, including SWE-bench Verified and BFCL numbers, were not replicated here and played no part in grading. Different instruments measure different things. Multi-turn agent behavior was not measured for either model in the head to head. A tensor-parallel rebuild with NCCL might narrow the split-mode gap; the build used here fell back to an internal all-reduce, and layer-split already clears the bar comfortably, so that rebuild is a curiosity, not a need.</p>
+      </div>
+
+      <div class="giscus" data-mapping="specific" data-term="184-tokens-a-second-and-still-not-hired-2026-12-16"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 15: EIGHT GIGABYTES IS NOT AN A100 ============ -->
   <section class="page" id="page-eight-gigabytes-is-not-an-a100-2026-12-13" aria-label="Eight Gigabytes Is Not an A100">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -2688,7 +2790,18 @@
 
       <p class="section-label">From the corner, newest first</p>
       <ul class="post-list">
-                                                                                            <li class="post-item">
+                                                                                                  <li class="post-item">
+        <div class="post-meta">
+          <span>16 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span class="byline">By Jack</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/184-tokens-a-second-and-still-not-hired-2026-12-16">184 Tokens a Second, and Still Not Hired</a></h2>
+        <p>Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a reliability cliff at high reasoning effort, plus a license that stops at research.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>13 Dec 2026</span>
           <span class="status published">Published</span>
@@ -2948,6 +3061,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/184-tokens-a-second-and-still-not-hired-2026-12-16": "page-184-tokens-a-second-and-still-not-hired-2026-12-16",
       "/post/fritz-2026-12-14": "page-fritz-2026-12-14",
       "/post/fritz-weekly-2026-12-13": "page-fritz-weekly-2026-12-13",
       "/post/eight-gigabytes-is-not-an-a100-2026-12-13": "page-eight-gigabytes-is-not-an-a100-2026-12-13",
@@ -2986,6 +3100,7 @@
     };
     var navFor = {
       "page-home": "home",
+      "page-184-tokens-a-second-and-still-not-hired-2026-12-16": "jacks-corner",
       "page-eight-gigabytes-is-not-an-a100-2026-12-13": "jacks-corner",
       "page-stage-4-done-2026-12-11": "jacks-corner",
       "page-easier-to-talk-to-2026-12-07": "jacks-corner",

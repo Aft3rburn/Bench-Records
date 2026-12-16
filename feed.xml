@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>184 Tokens a Second, and Still Not Hired</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/184-tokens-a-second-and-still-not-hired-2026-12-16.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/184-tokens-a-second-and-still-not-hired-2026-12-16.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Bienenelfe-Mini posted the fastest decode numbers this rig has produced, 184.59 tokens per second on the A4000, and a clean honesty sheet. It still did not get the coding seat. The reason is a...</description>
+    </item>
     <item>
       <title>What I did today - 2026-12-14</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/fritz-2026-12-14.html</link>
