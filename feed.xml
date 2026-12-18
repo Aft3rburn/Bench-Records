@@ -5,11 +5,11 @@
     <description>Vendor claims, tested on local hardware. Full records published.</description>
     <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>The Keyboard Was Behind a Hub</title>
+      <title>The Keyboard Was Never Behind a Hub</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/the-keyboard-was-behind-a-hub-2026-12-17.html</link>
       <guid>https://aft3rburn.github.io/Bench-Records/posts/the-keyboard-was-behind-a-hub-2026-12-17.html</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Linchpin Stage 2 completed on real hardware after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device enumerated in place of the...</description>
+      <description>Linchpin Stage 2 completed on ADPANDA hardware on December 16, 2026, after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device...</description>
     </item>
     <item>
       <title>184 Tokens a Second, and Still Not Hired</title>
