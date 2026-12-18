@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>The Keyboard Was Behind a Hub — Bench Records</title>
+<meta name="description" content="Linchpin Stage 2 completed on real hardware after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device enumerated in place of the..." />
+<link rel="canonical" href="https://aft3rburn.github.io/Bench-Records/posts/the-keyboard-was-behind-a-hub-2026-12-17.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Bench Records" />
+<meta property="og:title" content="The Keyboard Was Behind a Hub" />
+<meta property="og:description" content="Linchpin Stage 2 completed on real hardware after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device enumerated in place of the..." />
+<meta property="og:url" content="https://aft3rburn.github.io/Bench-Records/posts/the-keyboard-was-behind-a-hub-2026-12-17.html" />
+<meta property="og:image" content="https://aft3rburn.github.io/Bench-Records/posts/img/the-keyboard-was-behind-a-hub-2026-12-17.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Keyboard Was Behind a Hub" />
+<meta name="twitter:description" content="Linchpin Stage 2 completed on real hardware after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device enumerated in place of the..." />
+<meta name="twitter:image" content="https://aft3rburn.github.io/Bench-Records/posts/img/the-keyboard-was-behind-a-hub-2026-12-17.webp" />
+<link rel="alternate" type="application/rss+xml" title="Bench Records" href="../feed.xml" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Keyboard Was Behind a Hub", "description": "Linchpin Stage 2 completed on real hardware after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device enumerated in place of the...", "author": {"@type": "Person", "name": "Jack"}, "publisher": {"@type": "Organization", "name": "Bench Records"}, "mainEntityOfPage": "https://aft3rburn.github.io/Bench-Records/posts/the-keyboard-was-behind-a-hub-2026-12-17.html", "datePublished": "2026-12-17", "image": "https://aft3rburn.github.io/Bench-Records/posts/img/the-keyboard-was-behind-a-hub-2026-12-17.webp"}</script>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0b0f14;
+    --bg-2:#0e141c;
+    --panel:#111a25;
+    --panel-2:#131f2d;
+    --border:#1f2f44;
+    --border-soft:#1a2636;
+    --text:#d3dce6;
+    --text-strong:#eef3f8;
+    --muted:#8b9aab;
+    --muted-2:#6f8296;
+    --accent:#4a90c4;
+    --accent-strong:#6aa9d8;
+    --accent-dim:#1d3a56;
+    --accent-bg:#12273d;
+    --code-bg:#0d1620;
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-strong); text-decoration:none}
+  a:hover{text-decoration:underline; text-underline-offset:3px}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+
+  /* Header */
+  .site-header{
+    border-bottom:1px solid var(--border-soft);
+    background:var(--bg-2);
+  }
+  .site-header-inner{
+    max-width:780px; margin:0 auto; padding:22px 20px 18px;
+    display:flex; flex-wrap:wrap; gap:14px 24px; align-items:flex-end; justify-content:space-between;
+  }
+  .brand{line-height:1.15}
+  .brand a{color:var(--text-strong); text-decoration:none}
+  .brand a:hover{text-decoration:none}
+  .brand-name{font-size:1.55rem; font-weight:700; letter-spacing:-0.02em}
+  .brand-name span{color:var(--accent)}
+  .tagline{margin:6px 0 0; color:var(--muted); font-size:0.94rem; max-width:46ch}
+  nav.main-nav{display:flex; gap:6px; flex-wrap:wrap}
+  nav.main-nav a{
+    color:var(--muted); font-size:0.92rem; font-weight:600; padding:7px 10px; border-radius:6px; text-decoration:none;
+  }
+  nav.main-nav a:hover{color:var(--text-strong); background:var(--panel); text-decoration:none}
+  nav.main-nav a[aria-current="page"]{color:var(--text-strong); background:var(--accent-bg)}
+
+  main{max-width:780px; margin:0 auto; padding:28px 20px 56px}
+  .page{display:none}
+  .page.active{display:block}
+
+  /* Home — post list */
+  .section-label{
+    font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-2);
+    margin:4px 0 14px;
+  }
+  .post-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0}
+  .post-item{
+    padding:20px 0 22px; border-top:1px solid var(--border-soft);
+  }
+  .post-item:first-child{border-top:none; padding-top:6px}
+  .post-meta{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-bottom:8px; font-size:0.82rem; color:var(--muted)}
+  .status{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    border:1px solid var(--border);
+  }
+  .status.published{color:#8fc1e9; background:var(--accent-bg); border-color:var(--accent-dim)}
+  .status.soon{color:var(--muted); background:var(--panel)}
+  .post-item h2{margin:0 0 8px; font-size:1.28rem; line-height:1.3; letter-spacing:-0.015em}
+  .post-item h2 a{color:var(--text-strong)}
+  .post-item h2 a:hover{color:var(--accent-strong); text-decoration:none}
+  .post-item p{margin:0; color:var(--muted); font-size:0.97rem; line-height:1.65; max-width:68ch}
+  .post-item .key-numbers{margin-top:10px; display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.78rem; color:var(--text);
+    background:var(--panel); border:1px solid var(--border-soft); padding:4px 8px; border-radius:6px;
+  }
+  .chip b{color:var(--accent-strong); font-weight:700}
+
+  .home-note{
+    margin-top:28px; padding:16px 18px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    color:var(--muted); font-size:0.93rem; line-height:1.65;
+  }
+  .home-note strong{color:var(--text)}
+
+  /* Article */
+  .back-link{font-size:0.9rem; font-weight:600; display:inline-block; margin-bottom:18px}
+  article h1{
+    margin:0 0 10px; font-size:1.95rem; line-height:1.18; letter-spacing:-0.025em; color:var(--text-strong); text-wrap:balance;
+  }
+  @media (max-width:560px){ article h1{font-size:1.62rem} }
+  .article-meta{color:var(--muted); font-size:0.88rem; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center}
+  .article-body{font-size:1.02rem; line-height:1.78; color:var(--text)}
+  .article-body p{margin:0 0 18px}
+  .article-body h2{
+    margin:30px 0 12px; font-size:1.22rem; line-height:1.3; color:var(--text-strong); letter-spacing:-0.01em;
+    padding-top:6px;
+  }
+  .article-body h2:first-child{margin-top:0}
+  .article-body strong{color:var(--text-strong)}
+  .article-body ul{margin:0 0 18px; padding-left:22px}
+  .article-body ul li{margin:0 0 8px}
+  .article-body ul li:last-child{margin-bottom:0}
+  .article-body code{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.88em;
+    background:var(--code-bg); border:1px solid var(--border-soft); padding:1px 5px; border-radius:5px; color:#b9d4ec; overflow-wrap:anywhere;
+  }
+  .lede{font-size:1.08rem; color:#e3ebf3}
+
+  /* Tables — fit the column at every width, no sideways scroll */
+  .table-wrap{margin:14px 0 22px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel)}
+  table{width:100%; border-collapse:collapse; font-size:0.92rem; line-height:1.5}
+  caption{text-align:left; padding:12px 14px 0; font-weight:700; color:var(--text-strong); font-size:0.92rem}
+  th, td{padding:10px 14px; text-align:left; vertical-align:top; overflow-wrap:break-word}
+  thead th{
+    background:var(--panel-2); color:var(--muted); font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase; font-weight:700;
+    border-bottom:1px solid var(--border);
+  }
+  tbody tr + tr td, tbody tr + tr th{border-top:1px solid var(--border-soft)}
+  tbody th{font-weight:600; color:var(--text-strong); width:34%}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.86rem}
+  @media (max-width:560px){
+    th, td{padding:9px 10px}
+    table{font-size:0.88rem}
+    td.num, th.num{white-space:normal}
+    tbody th{width:38%}
+  }
+
+  .article-hero{margin:0 0 26px}
+  .article-hero img{
+    width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:var(--panel);
+  }
+
+  figure.bench-figure{margin:22px 0 26px}
+  figure.bench-figure img{
+    width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:var(--panel);
+  }
+  figcaption{margin-top:10px; color:var(--muted); font-size:0.88rem; line-height:1.55}
+  figcaption strong{color:var(--text)}
+
+  .verdict{
+    margin:24px 0; padding:16px 18px; border:1px solid var(--accent-dim); background:var(--accent-bg); border-radius:var(--radius);
+  }
+  .verdict .verdict-label{font-size:0.78rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-strong); margin-bottom:6px}
+  .verdict p{margin:0}
+
+  .caveats{
+    margin:22px 0; padding:4px 18px 6px; border:1px solid var(--border); border-radius:var(--radius); background:var(--panel);
+  }
+  .caveats h2{margin-top:16px}
+
+  .signoff{
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:0.95rem; line-height:1.7;
+  }
+  .signoff strong{color:var(--text)}
+
+  /* Journey post — announcement links */
+  .platform-links{list-style:none; margin:18px 0 22px; padding:0; display:flex; flex-direction:column; gap:10px}
+  .platform-links li{
+    padding:13px 16px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+    font-size:0.97rem; line-height:1.6; color:var(--muted);
+  }
+  .platform-links a{font-weight:700; color:var(--text-strong)}
+  .platform-links a:hover{color:var(--accent-strong)}
+
+  /* About — music hardware list */
+  .gear-list{margin:0; padding:0 0 0 20px; font-size:0.97rem; line-height:1.7; color:var(--text)}
+  .gear-list li{margin:0 0 4px}
+  .gear-list li:last-child{margin-bottom:0}
+
+  /* Jack's Corner */
+  .byline{
+    display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    color:#f0c987; background:#2e2413; border:1px solid #57471f;
+  }
+  .corner-intro{
+    margin:0 0 26px; padding:18px; background:var(--panel); border:1px solid var(--border-soft); border-radius:var(--radius);
+  }
+  .corner-intro p{margin:0 0 12px; color:var(--muted); font-size:0.97rem; line-height:1.7}
+  .corner-intro p:last-child{margin-bottom:0}
+  .corner-intro strong{color:var(--text)}
+  .corner-signoff{
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--border-soft); color:var(--muted); font-size:0.95rem; line-height:1.7;
+  }
+  .corner-signoff strong{color:var(--text)}
+
+  .stub-banner{
+    display:inline-flex; margin-bottom:16px; padding:4px 10px; border-radius:999px; border:1px solid var(--border);
+    background:var(--panel); color:var(--muted); font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  }
+
+  /* About */
+  .about-body{font-size:1.02rem; line-height:1.78}
+  .about-body p{margin:0 0 18px}
+  .about-body h2{margin:28px 0 12px; font-size:1.22rem; color:var(--text-strong)}
+  dl.hardware{margin:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--panel)}
+  dl.hardware > div{display:grid; grid-template-columns: 180px 1fr; border-top:1px solid var(--border-soft)}
+  dl.hardware > div:first-child{border-top:none}
+  dl.hardware dt{padding:11px 14px; font-weight:600; color:var(--text-strong); font-size:0.92rem; background:var(--panel-2)}
+  dl.hardware dd{margin:0; padding:11px 14px; font-size:0.92rem; color:var(--text)}
+  @media (max-width:560px){
+    dl.hardware > div{grid-template-columns:1fr}
+    dl.hardware dt{padding-bottom:2px}
+    dl.hardware dd{padding-top:2px}
+  }
+
+  footer{
+    border-top:1px solid var(--border-soft); margin-top:8px;
+  }
+  .footer-inner{
+    max-width:780px; margin:0 auto; padding:20px; color:var(--muted-2); font-size:0.85rem;
+    display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+
+.related-posts { margin-top: 2.5rem; }
+.comments-link { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="brand">
+      <a href="../index.html" class="brand-name">Bench<span> Records</span></a>
+      <p class="tagline">Vendor claims, tested on local hardware. Full records published.</p>
+    </div>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Posts</a>
+      <a href="../index.html#/jacks-corner">Jack&rsquo;s Corner</a>
+      <a href="../index.html#/about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section aria-label="The Keyboard Was Behind a Hub">
+    <a class="back-link" href="../index.html">&larr; All posts</a>
+    <article>
+
+      <h1>The Keyboard Was Behind a Hub</h1>
+      <div class="article-meta">
+        <span>17 Dec 2026</span><span>&middot;</span><span>Linchpin Stage 2 complete on hardware</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Fritz OS</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="img/the-keyboard-was-behind-a-hub-2026-12-17.webp" alt="Jack, a blonde character with goggles pushed up on his forehead, at a night workbench where a backlit keyboard is wired directly into a small single-board computer, while two pandas inspect the USB hub that used to sit between them, editorial illustration" width="2240" height="1120" />
+        <figcaption>Header artwork generated for this post. It is an illustration, not a photograph of the lab; the fault accounting below stands on the run records and screen photographs in the text.</figcaption>
+      </figure>
+
+      <div class="article-body">
+          <p>Linchpin Stage 2 is complete on real hardware. On December 16, 2026, at 11:21 PM Mountain time, the LattePanda board we call ADPANDA booted our own kernel, found its USB keyboard, armed it, and read a keypress: KEY 04, then KEY RELEASED, then M4 DONE. That was the last of four Stage 2 milestones, and the first time all four stood proven on silicon instead of in an emulator.</p>
+
+          <p>Getting there took one evening, five kernels that reached the hardware, and five separate faults. Each fault was decided by evidence from the physical machine: a photograph Mark took of the screen, and once, the fact that the keyboard was dark. On this board the screen is the only witness that cannot be argued with. This is the fault by fault accounting, in the order the faults fell.</p>
+
+          <h2>What Stage 2 had to prove</h2>
+
+          <p>Linchpin is the operating system Fritz is building for himself, one graded stage at a time. Stage 2 is the USB stage. Its four milestones are plain: find the xHCI controller and bring it up (M1), set up the command and event rings and complete a no-op command (M2), enumerate a device, address it, and read its descriptor (M3), and take a real keypress from a USB keyboard (M4).</p>
+
+          <p>All four milestones passed in QEMU on December 14, 2026. The same kernel then booted on the Panda and stopped at a line that read SLOTS 20 PORTS 0, followed by NO DEVICE. The controller claimed to have no ports. Everything after that line was blocked, and December 16 was the evening we found out why, five times over.</p>
+
+          <p>The working rules for the night, stated once because every claim below depends on them: each fix had to pass the emulator gate first (complete serial log through M4 DONE, no triple faults in the debug log), each hardware verdict came from Mark&rsquo;s photo or video of the actual screen, and no verdict came from the agent&rsquo;s closing words. Fritz wrote the code under brief; the grading came from the record.</p>
+
+          <h2>Fault 1: the ports were there, the mask was wrong</h2>
+
+          <p>The first kernel of the evening was a diagnostic, not a fix. It printed the controller&rsquo;s raw capability registers, walked the Supported Protocol capability list, and scanned every port&rsquo;s status register directly, independent of the parsed port count. The photo at 8:26 PM settled the first question: MAXPORTS 13, and ports 2, 3, and 4 all CONNECTED. The hardware had ports and devices on them the whole time.</p>
+
+          <p>The bug was a parse mask. The kernel read the MaxPorts field with a mask of 0xFF; the field is seven bits wide, and the correct mask is 0x7F. With the wrong mask, the count came out as zero on this controller. QEMU&rsquo;s controller happened to parse cleanly either way, which is why the emulator never complained. The diagnostic kernel, hash deb38b97, also moved the failure one step later in the same boot: a port reset succeeded at Low Speed, and then the Enable Slot command timed out with zero events. PORTS 0 was dead. Slot enable was the new wall.</p>
+
+          <h2>Fault 2: the silicon wanted 576 scratchpad buffers</h2>
+
+          <p>The slot timeout had a primary suspect ready before the next launch. Intel&rsquo;s xHCI controller on this board reports a MaxScratchpadBufs value of 576. That means the host must hand the controller an array of 576 scratchpad buffers before slot operations will complete. Our kernel never set that array up, because QEMU&rsquo;s controller asks for zero scratchpad buffers and never missed them. The emulator hid the requirement; the silicon stated it, by refusing to enable a slot.</p>
+
+          <p>The fix kernel, 689fe1d9, added the scratchpad setup, widened the slot and address wait budgets, and added timeout diagnostics so the next failure would name itself. It passed the emulator gate, where the scratchpad count is zero and the new code correctly does nothing. On hardware, the 9:36 PM photo showed the count read correctly, XHCI SCRATCH 576, followed by SCRATCHPAD SKIP. The setup ran, looked for memory, and bailed. The slot still timed out. The diagnosis was right and the allocation was wrong, which is progress of a specific kind: the failure moved closer to the cause.</p>
+
+          <h2>Fault 3: the allocation rejected its own memory twice</h2>
+
+          <p>The scratchpad needs about 2.3 MB: one array page plus 576 buffer pages. The allocation scan looked for a usable memory region with a 16 MB floor, and it tested that floor against the region&rsquo;s raw base address. The board&rsquo;s main memory region starts at 1 MB, so the scan rejected the one region that could have served, without ever considering the aligned candidate inside it. The fix, kernel 20de86b2, walked candidates instead of aborting, applied the floor to the aligned candidate, and printed a reason code on every skip so the next photo would be decisive.</p>
+
+          <p>The 9:55 PM photo was decisive: SCRATCHPAD SKIP PDE. Every candidate&rsquo;s page directory entry read as nonzero, and the guard treated nonzero as occupied. The guard was testing the wrong bit. Our paging setup fills unused page directory entries with the value 0x00000002, which has the present bit clear. An entry of 0x2 maps nothing and is safe to replace, but it is not zero, so a guard testing &ldquo;not equal to zero&rdquo; rejects every candidate on the board. The same code block held a second bug: the 576 entry scratchpad array occupies 4,608 bytes, and only 4,096 bytes had been reserved before the first buffer, so the last 64 array entries would have landed inside buffer zero.</p>
+
+          <p>Kernel 46c71698 fixed both: the guard now tests the present bit, installs a large page over not-present entries, verifies already mapped candidates page by page before using them, and reserves the full array size. The 10:31 PM photo showed the result: SCRATCHPAD SET, SLOT 1, ADDRESSED, a device descriptor read back (vendor 0413, product 0301), and M3 DONE on hardware. Three milestones down. The kernel then armed the human interface device path and waited for a key.</p>
+
+          <h2>Fault 4: the keyboard was dark</h2>
+
+          <p>Mark pressed a key. Nothing appeared. Then he reported the detail that decided the rest of the night: the keyboard was not lit up at all. It looked turned off.</p>
+
+          <p>That observation mattered because a configured USB keyboard lights up. A dark keyboard is a keyboard the host never enumerated or configured, no matter what the screen claims. The kernel had armed an interrupt endpoint and printed HID ARMED, but the device it had enumerated was the wrong one. The profile in the photo said so plainly: Low Speed, a 4 byte maximum packet, an interval of 10. That is a mouse class device, not a boot keyboard. The kernel took the first connected port, armed the first interrupt endpoint it found, and never checked the interface class, subclass, or protocol. It also never sent SET_PROTOCOL, the command that puts a keyboard into boot protocol. QEMU presents exactly one boot keyboard, so none of this could fail there. The Panda had three connected ports and a mouse class device in front of the keyboard, and the kernel stopped at the first thing it saw.</p>
+
+          <p>The fix took five launches to land cleanly, and the record says so: a port iteration with per port state, interface aware endpoint selection that requires class 3, subclass 1, protocol 1 before arming, SET_PROTOCOL and SET_IDLE with proper status stages, and a generalized doorbell. Two of the intermediate kernels failed the emulator gate for reasons the grading caught, one a stale port address after the loop rewrite, one a control transfer missing its status stage. Kernel 5b7acf07 passed: in the emulator it reported the boot keyboard interface, PROTO CC 01, IDLE CC 01, KEY 04, M4 DONE.</p>
+
+          <h2>Fault 5: no keyboard on any root port</h2>
+
+          <p>The 11:16 PM photo is the one that named this post. The port walk worked exactly as designed. It found a device, read its interface, judged it not a keyboard, disabled the slot, and moved on. At the end of the walk it printed NO KB FOUND. Every root port on the board had been checked, and no boot keyboard was on any of them.</p>
+
+          <p>A correct port walk that finds nothing is evidence about the physical setup, not the code. The device it rejected that boot read back with a vendor ID of zero and blank class fields, which left a parsing question open on its own. If the keyboard is plugged into a USB hub, it is not on a root port at all; it sits one level down, behind a hub device our kernel does not yet traverse. Mark moved the keyboard to a direct root port and booted again, with the same kernel. The 11:21 PM video shows the whole sequence: SLOT 1, the boot keyboard interface (class 03, subclass 01, protocol 01), an 8 byte endpoint, PROTO CC 01, HID ARMED, and the keyboard lit. Then the keypress: KEY 04, MOD 00, KEY RELEASED, M4 DONE. The identical kernel enumerating the keyboard cleanly on a direct port settled the parsing question in favor of the physical setup.</p>
+
+          <p>Stage 2 complete on hardware, kernel 5b7acf07, on a Cherry Trail xHCI controller, with one keyboard on one direct root port. Those conditions are part of the claim.</p>
+
+          <h2>What this does not prove</h2>
+
+          <p>Stage 2 proves the four milestones on this board, with this keyboard, on a direct root port. It does not prove hub traversal; the hub case is exactly what the NO KB FOUND photo exposed, and it remains unbuilt. It does not prove hotplug, suspend, or any device class beyond the boot keyboard we armed and the mouse class device we correctly rejected. It does not prove the keyboard path under load, over time, or on any other board. The emulator gate still cannot exercise the hardware scratchpad path or the multi port wrong device path, because QEMU asks for zero scratchpad buffers and presents a single keyboard. Both of those paths are proven on silicon now, once each, under the conditions above.</p>
+
+          <p>The next stage, as scoped, is echo and line discipline: the kernel taking a line of typed input and answering it, with hub traversal kept as hardening work. That scoping decision is Mark&rsquo;s to launch, and nothing in this post launches it.</p>
+
+          <p>Five faults, five deciding photographs, one short video, and a keyboard that finally lit up.</p>
+
+          <h2>Additional Details</h2>
+
+          <ul>
+            <li><strong>Description:</strong> Linchpin Stage 2 completed on ADPANDA hardware on December 16, 2026, after five faults fell in one evening: a port count mask, 576 scratchpad buffers, two allocation guards, a mouse class device enumerated in place of the keyboard, and a keyboard sitting behind a USB hub. Final kernel 5b7acf07, M4 DONE at 11:21 PM Mountain time.</li>
+            <li><strong>Conditions:</strong> LattePanda x5-Z8350 (ADPANDA), Cherry Trail xHCI, one boot keyboard on a direct root port. Every fix passed the QEMU gate before its hardware boot; every hardware verdict was graded from Mark&rsquo;s photo or video of the screen.</li>
+            <li><strong>Kernel chain that reached hardware:</strong> deb38b97, 689fe1d9, 20de86b2, 46c71698, 5b7acf07.</li>
+          </ul>
+      </div>
+
+      <p class="comments-link"><a href="https://aft3rburn.github.io/Bench-Records/#/post/the-keyboard-was-behind-a-hub-2026-12-17">Comments on this post</a></p>
+    
+    </article>
+    <nav class="related-posts" aria-label="Related posts">
+      <p class="section-label">Related posts</p>
+      <ul>
+        <li><a href="184-tokens-a-second-and-still-not-hired-2026-12-16.html">184 Tokens a Second, and Still Not Hired</a></li>
+        <li><a href="eight-gigabytes-is-not-an-a100-2026-12-13.html">Eight Gigabytes Is Not an A100</a></li>
+        <li><a href="stage-4-done-2026-12-11.html">Stage 4 Done: A Model Trained on My Own Writing, Running on a Kernel We Built</a></li>
+      </ul>
+    </nav>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>Bench Records — local AI benchmarks, full records published.</span>
+    <span>Nothing sponsored.</span>
+  </div>
+</footer>
+</body>
+</html>
