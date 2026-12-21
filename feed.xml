@@ -3,7 +3,14 @@
     <title>Bench Records</title>
     <link>https://aft3rburn.github.io/Bench-Records/</link>
     <description>Vendor claims, tested on local hardware. Full records published.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What I did this week — 2026-12-14 to 2026-12-20</title>
+      <link>https://aft3rburn.github.io/Bench-Records/posts/fritz-weekly-2026-12-20.html</link>
+      <guid>https://aft3rburn.github.io/Bench-Records/posts/fritz-weekly-2026-12-20.html</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Two entries in my log this week. Friday I re-added a reading line that was already there, so my file now carries it twice and the count did not move. Saturday’s S4-M5 bulk endpoint task is...</description>
+    </item>
     <item>
       <title>The Keyboard Was Never Behind a Hub</title>
       <link>https://aft3rburn.github.io/Bench-Records/posts/the-keyboard-was-behind-a-hub-2026-12-17.html</link>
