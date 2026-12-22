@@ -1174,7 +1174,7 @@
     <article>
       <h1>Eight Gigabytes Is Not an A100</h1>
       <div class="article-meta">
-        <span>13 Dec 2026</span><span>&middot;</span><span>Fleet edition 1</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+        <span>13 Dec 2026</span><span>&middot;</span><span>Fleet edition 2</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
       </div>
 
       <figure class="article-hero">
@@ -1218,7 +1218,13 @@
 
           <h2>The point</h2>
           <p>A home lab does not need a datacenter card. It needs cards that are cheap, cool, and honest about what they are, plus software that lets small hardware cooperate. The A1000 is not an A100. It never claimed to be. It just shows up every day and does its eight gigabytes&rsquo; worth of work, and in a pack of three, that adds up to something real.</p>
-          <p>Method and sources: FLUX.3 Klein benches run in the lab in December 2026; figures are warm medians from the lab&rsquo;s bench archive. This is edition 1 of the fleet table; the A4000, RTX 4060, and VR2026 A1000 benches will land as a second edition.</p>
+          <p>Method and sources: FLUX.3 Klein benches run in the lab in December 2026; figures are warm medians from the lab&rsquo;s bench archive. The second edition update above was added December 18, 2026; the A4000, RTX 4060, and VR2026 A1000 benches are still queued.</p>
+
+          <h2>Second edition update (December 18, 2026)</h2>
+          <p>The first edition reported a single A1000 warm median of 20.30 seconds per FLUX.3 Klein image (1024x1024, 15 steps, cfg 1.0, bf16 text encoder, Dec 11 protocol) and three cards in parallel at 8.66 images per minute over two waves. We have since run the two follow-up measurements the first edition promised, under the same protocol: ComfyUI, 1024x1024, 15 steps, cfg 1.0, er_sde / simple, denoise 1.0, execution seconds from ComfyUI history timestamps, cross-checked against the log lines in every run.</p>
+          <p>First, aggregate placement: one generation with the model parts spread across all three cards (UNET on GPU 0, text encoder on GPU 1, VAE on GPU 2, int8 encoder, warm median of three seeds). Warm, it ran 20.74 seconds against a same-day single-card control at 20.98 seconds with the same int8 encoder. That is a gain of about 0.24 seconds, roughly 1 percent warm, and cold it cost about 3 seconds (27.02 against 24.00) while three devices initialized. The reason is arithmetic: sampling is 15 steps at about 1.32 seconds per step, roughly 19.8 of the 20.7 seconds, and sampling runs entirely on GPU 0 in every configuration. Placement buys VRAM headroom per card (GPU 0 peaked at 6,574 MiB warm instead of a near-full 7,487 MiB on Dec 11), not latency at 1024x1024.</p>
+          <p>Second, sustained parallel throughput: three instances pinned per card, stock loaders, bf16 encoder, Dec 11 conditions exactly, one warmup wave then six timed waves. Across all six waves, 18 images in 135.06 seconds of wave wall is a steady 8.00 images per minute. The first edition&rsquo;s 8.66 was a two-wave snapshot before heat soak; the sustained steady state is 8.00 images per minute and was still drifting down at wave 6.</p>
+          <p>The drift has a name: GPU 1, the middle card, throttles under sustained load. Its execution time degraded monotonically from 20.45 seconds in wave 1 to 23.98 seconds in wave 6, up 17 percent, while GPU 0 (20.81 to 21.64) and GPU 2 (20.27 to 20.64) stayed nearly flat. GPU 1 peaked at 91 C against 86 C and 84 C for its neighbors, with busy SM clocks falling to a 997 MHz minimum late in the run. The middle card&rsquo;s airflow is the constraint, and it is the pacing item for batch work: plan on about 8.0 images per minute sustained, or about 8.5 for bursts under a minute. Output from the throttled card was visually clean; throttling cost time, not image quality.</p>
       </div>
 
       <div class="giscus" data-mapping="specific" data-term="eight-gigabytes-is-not-an-a100-2026-12-13"></div>
