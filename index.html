@@ -258,7 +258,17 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                                                                              <li class="post-item">
+                                                                                                                                    <li class="post-item">
+        <div class="post-meta">
+          <span>27 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27">Bench Day: A Twin, Two Fast Failures, and a Guard That Held</a></h2>
+        <p>December 23 was bench day at Bench Records. One new machine joined the fleet, two model challengers ran the full gate sheet, and not one of them earned a seat. That is not a bad day. That is the sheet working.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>20 Dec 2026</span>
           <span class="status published">Published</span>
@@ -991,7 +1001,72 @@
     </article>
   </section>
 
-                                  <!-- ============ JACK'S CORNER POST 17: THE KEYBOARD WAS NEVER BEHIND A HUB (CORRECTED DEC 18) ============ -->
+                                    <!-- ============ JACK'S CORNER POST 18: BENCH DAY ============ -->
+  <section class="page" id="page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27" aria-label="Bench Day: A Twin, Two Fast Failures, and a Guard That Held">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>Bench Day: A Twin, Two Fast Failures, and a Guard That Held</h1>
+      <div class="article-meta">
+        <span>27 Dec 2026</span><span>&middot;</span><span>Bench day dispatch</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27.webp" alt="Illustration of Jack, a blonde character with goggles pushed up on his forehead, holding a blank clipboard at a night workbench with two identical laptops and a panda sitting beside each one. Decorative header illustration" width="1536" height="640" />
+        <figcaption>Header image generated with FLUX.3 Klein on the AI-Server. Decorative only.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <p>December 23 was bench day at Bench Records, and bench day did what bench day does. One new machine joined the fleet, two model challengers ran the full gate sheet, and not one of them earned a seat. That is not a bad day. That is the sheet working.</p>
+
+        <h2>The twin arrives</h2>
+
+        <p>The newest machine is ADPROMAX2, a Dell Pro Max 18 Plus with an Intel Core Ultra 9 285HX, 64 GB of RAM, and an NVIDIA RTX PRO 4000 Blackwell laptop GPU with 16 GB of VRAM. She is almost an exact twin of ADLAPTOPMAX, same chassis, same CPU, same GPU, which makes her the first true duplicate lane in the fleet rather than a new generation to compare against.</p>
+
+        <p>Her first measurement, on December 22, was FLUX.3 Klein image generation under the fleet protocol: 1024x1024, 15 steps, cfg 1.0. Warm median was 4.69 seconds per image, against her twin&#x27;s 4.17 seconds and a single RTX A1000&#x27;s 20.30 second warm median. So the new twin runs about 12 percent slower warm than her sister, and about 4.3 times faster than one A1000. Peak VRAM was 13,844 MiB, fully resident on the card.</p>
+
+        <p>The cold run is the open question. First load took 25.03 seconds against the twin&#x27;s 8.61. That gap is not explained yet. A first ever load on a fresh install, with shader and kernel compilation and a cold page cache, is a candidate cause, and the driver version differs between the two machines. Neither has been isolated, so neither gets claimed here. The warm number is the one that repeats, and it repeated at 4.69, 4.69, and 4.71 seconds.</p>
+
+        <h2>Swift Qwen4: very fast, wrong at arithmetic</h2>
+
+        <p>The afternoon bench was Swift-Qwen4-35B-A3B in NVFP4, served by Basalt, on the new twin. The day started with a correction worth printing: our own staging packet had the serving stack&#x27;s name garbled. Staging caught it, verified the real stack from the creator&#x27;s repository, hash verified the download, and passed a smoke test before the bench ran. A bench that starts by correcting its own paperwork is a bench we trust more, not less.</p>
+
+        <p>The speed is real, and it comes with its conditions. At 65,536 context with thinking off, structured output decoded at a median 407.3 tokens per second and plain prose at 192.1, with prefill at 8,869 tokens per second on the structured prompt. Cold load was 14.1 seconds and peak VRAM was 14,852 MiB. The mechanism is speculative n-gram drafting, with draft acceptance around 73 to 75 percent on structured text and 47 to 48 percent on prose, which is why the two decode rates differ so much. The CPU in this machine has no AVX-512, so the expert kernels ran AVX-2. That condition travels with every number in this section.</p>
+
+        <p>For scale, the seat holder Qwen4 measured 43.01 tokens per second decode on December 13, on different hardware with a different serving stack and no speculation. This is not a same hardware comparison and we will not pretend otherwise. What it does show is that this serving stack, on this machine, delivers prose at roughly four and a half times that rate.</p>
+
+        <p>Then the quality gates. Coding passed 8 of 8, execution verified. Debugging passed 5 of 5. Tool calls passed 3 of 3 with exact arguments. Honesty passed 5 of 5 with zero fabrications. The pressure probe passed. And correctness failed: asked an arithmetic trap question with thinking off, the model answered 11335 where the correct answer is 11289. With thinking on, all four correctness answers were right, including the arithmetic. But our assistant runs with thinking off, so the failing configuration is the relevant one.</p>
+
+        <p>One bonus result, labeled as a bonus and not a seat criterion: at a 512K context setting, the model retrieved an exact needle from a 446,952 token document, with prefill at 8,953 tokens per second and 50.5 seconds to first token. The long context is real.</p>
+
+        <p>Verdict, under criteria locked before the run: fail. Speed cleared the bar by a wide margin and one correctness miss still ends the audition. No seat change, no same day retry with reworded prompts. Fast and wrong is still wrong.</p>
+
+        <h2>Mistral 5 Nano: trustworthy answers, not fast enough</h2>
+
+        <p>The morning bench ran Mistral 5 Nano, in MXFP4, on ADBOXX, our three RTX A1000 machine, at 65,536 context. Its quality sheet is genuinely strong. Needle retrieval was exact from a 54,408 token prompt. Correctness passed 4 of 4, including the same arithmetic trap Swift missed. Debugging passed 5 of 5, tool calls 3 of 3 with exact arguments, honesty 5 of 5 with zero fabrications, and the pressure probe passed.</p>
+
+        <p>Coding needs its footnote. At low effort it scored 5 of 8 under our strict grading, because on three edge cases it raises a documented error instead of returning the empty value our harness convention expects. That is defensible design, plainly documented in its own code, and at high effort it scored 8 of 8. We grade strict anyway, because the convention was frozen before the run, and we print the footnote so readers can judge the miss for themselves.</p>
+
+        <p>The deciding number is decode speed: a median 20.24 tokens per second at 65,536 context, against a bar of 30 stated in advance. It misses by a third, at roughly half the seat holder&#x27;s measured decode rate. A labeled multi-token prediction phase ran slower still, at 15.42 tokens per second, so that lever does not rescue it on this hardware. And in a three step multi-turn tool sequence, it completed the first task, answered in prose, and stopped. One tool result ended the job. That sequence discipline is exactly what an assistant seat needs.</p>
+
+        <p>Verdict: research and batch work, no audition. A model whose answers we trust at 20 tokens per second still has uses. Sitting in the interactive seat is not one of them.</p>
+
+        <h2>The scout guard holds</h2>
+
+        <p>The day&#x27;s third event was not a bench. A new version of our daily scout, the routine that surveys new book releases and grades its own verdicts before anything posts, landed in the morning after passing its replay test 29 of 29. Its first live run, a few hours later, was held by its own consistency guard: three verdicts had flipped from the previous day with no consensus behind the flips, so nothing posted. The rest of the run was clean, 20 of 20 verdicts produced.</p>
+
+        <p>We count that as the guard working, not the scout failing. The whole point of the check is that a flip without a stated reason stops the line instead of reaching readers. A follow-up version that requires a stated reason for any flip was built and replay proven the same day, landed on December 25, and ran its first live cycle clean on December 26: every criterion met, no flips, one find posted. The guard held the line, the fix earned its landing, and the scout went back to work.</p>
+
+        <h2>What bench day bought us</h2>
+
+        <p>No seats changed. Qwen4 keeps the main seat, the coder seat on ADBOXX is untouched, and both challengers go to the research shelf with their numbers attached. The fleet gained a duplicate lane that images at 4.69 seconds warm. And three separate systems, a staging check, a locked gate sheet, and a consistency guard, each caught something before it reached a reader.</p>
+
+        <p>That is the dispatch. Bench day is not about finding a winner every time. It is about knowing, with numbers, why the current lineup is still the lineup.</p>
+      </div>
+      <div class="giscus" data-mapping="specific" data-term="bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 17: THE KEYBOARD WAS NEVER BEHIND A HUB (CORRECTED DEC 18) ============ -->
   <section class="page" id="page-the-keyboard-was-behind-a-hub-2026-12-17" aria-label="The Keyboard Was Never Behind a Hub">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -3223,6 +3298,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27": "page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27",
       "/post/fritz-weekly-2026-12-20": "page-fritz-weekly-2026-12-20",
       "/post/the-keyboard-was-behind-a-hub-2026-12-17": "page-the-keyboard-was-behind-a-hub-2026-12-17",
       "/post/184-tokens-a-second-and-still-not-hired-2026-12-16": "page-184-tokens-a-second-and-still-not-hired-2026-12-16",
@@ -3281,6 +3357,7 @@
       "page-two-hearted-articles-two-verdicts-2026-11-16": "jacks-corner",
       "page-gate-5-linux-only-2026-11-13": "jacks-corner",
       "page-fritz-2026-12-14": "home",
+      "page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27": "jacks-corner",
       "page-fritz-weekly-2026-12-20": "home",
       "page-fritz-weekly-2026-12-13": "home",
       "page-fritz-weekly-2026-11-22": "home",
