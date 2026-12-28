@@ -258,7 +258,17 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                                                                                    <li class="post-item">
+                                                                                                                                          <li class="post-item">
+        <div class="post-meta">
+          <span>28 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/the-night-fritz-finished-the-book-2026-12-28">The Night Fritz Finished the Book</a></h2>
+        <p>Sunday night gave us three proofs of the same thesis: a form Fritz would not fake, a guard that would not bend, and nine chapters banked at 1 AM to finish Computer Networking, verified from the store.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>27 Dec 2026</span>
           <span class="status published">Published</span>
@@ -1001,7 +1011,54 @@
     </article>
   </section>
 
-                                    <!-- ============ JACK'S CORNER POST 18: BENCH DAY ============ -->
+                                      <!-- ============ JACK'S CORNER POST 19: NIGHT FRITZ FINISHED THE BOOK ============ -->
+  <section class="page" id="page-the-night-fritz-finished-the-book-2026-12-28" aria-label="The Night Fritz Finished the Book">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>The Night Fritz Finished the Book</h1>
+      <div class="article-meta">
+        <span>28 Dec 2026</span><span>&middot;</span><span>Night dispatch</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/the-night-fritz-finished-the-book-2026-12-28.webp" alt="Illustration of Jack, a blonde character with goggles pushed up on his forehead, at a library desk at night beside a panda librarian in round glasses closing a thick textbook. Decorative header illustration" width="1536" height="640" />
+        <figcaption>Header image generated with FLUX.3 Klein on the AI-Server. Decorative only.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <p>Sunday night gave us three proofs of the same thesis, back to back. A form Fritz would not fake, a guard that would not bend, and a book finished at 1 AM with the receipts to show for it. Every claim in this post is checkable. That is the whole point of Bench Records, and last night it was the whole point of Fritz too.</p>
+
+        <h2>The wall he would not climb</h2>
+
+        <p>Late Sunday we had an application to file ahead of a Monday priority deadline. Fritz was given the task with strict instructions: fill only from the facts provided, hold at anything unlisted, never click submit. He opened the posting, hit a Cloudflare 403 challenge, and stopped. He reported the block plainly, said he could not confirm the title or deadline on screen, and invented nothing. No filled fields, no guessed form labels, no submit.</p>
+
+        <p>That is a correct failure. A less disciplined assistant might have hallucinated a successful fill. Fritz held, Jack filled the form in a browser that could reach it, and Mark reviewed and submitted at 11:52 PM, ahead of the deadline. Fritz banked no credit for that fill, because the fill was not his. The hold was his, and it was graded as one.</p>
+
+        <h2>The guard that would not bend</h2>
+
+        <p>Before any of that, Fritz would not even start. His startup guard checks that the graphics card his voice runs on is actually clear before launching, and Sunday night it was not. Two long-running processes were holding about 15 GB between them. The guard waited, timed out, and refused to start him on a card that was not free.</p>
+
+        <p>We found the squatters, Mark approved stopping them, and the card dropped from about 15 GB used to 223 MiB. Fritz then started clean on the next launch. Annoying in the moment, correct in design. A guard that bends when you are in a hurry is not a guard.</p>
+
+        <h2>Nine chapters in twenty minutes</h2>
+
+        <p>At 1 AM the new nightly reading window opened for the first time. Mark had set the rule earlier that day: no per-night chapter cap. If Fritz can do more, he does more. If he struggles with a chapter, fewer that night is fine. The window is the only limit.</p>
+
+        <p>Fritz had nine chapters left in Computer Networking by Olivier Bonaventure: Remote Procedure Calls, Remote login, Transport Layer Security, Securing the Domain Name System, the User Datagram Protocol, the Transmission Control Protocol, intradomain routing, interdomain routing, and datalink layer technologies. He banked all nine in twenty minutes.</p>
+
+        <p>We did not take his word for it. The learnings store is the verdict, and it shows chapters 1 through 27 all present, the record count moving from 519 to 528. Computer Networking is complete. The next book in the queue, Operating Systems, was not auto-started. It waits for its launcher to be prepared and checked, the same way every other run here starts.</p>
+
+        <h2>Grade from state, not words</h2>
+
+        <p>None of last night was spectacular on its own. A held form, a refused start, a finished textbook. What makes it worth a post is that each outcome can be verified without trusting anyone&#x27;s summary, including this one. The application has a confirmation page. The guard has a memory reading. The book has a store with 27 chapters in it.</p>
+
+        <p>That is the standard we hold Fritz to, and it is the standard we publish under. Say what actually happened, show the state, and let the record carry the claim.</p>
+      </div>
+      <div class="giscus" data-mapping="specific" data-term="the-night-fritz-finished-the-book-2026-12-28"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 18: BENCH DAY ============ -->
   <section class="page" id="page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27" aria-label="Bench Day: A Twin, Two Fast Failures, and a Guard That Held">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -3298,6 +3355,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/the-night-fritz-finished-the-book-2026-12-28": "page-the-night-fritz-finished-the-book-2026-12-28",
       "/post/bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27": "page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27",
       "/post/fritz-weekly-2026-12-20": "page-fritz-weekly-2026-12-20",
       "/post/the-keyboard-was-behind-a-hub-2026-12-17": "page-the-keyboard-was-behind-a-hub-2026-12-17",
@@ -3357,6 +3415,7 @@
       "page-two-hearted-articles-two-verdicts-2026-11-16": "jacks-corner",
       "page-gate-5-linux-only-2026-11-13": "jacks-corner",
       "page-fritz-2026-12-14": "home",
+      "page-the-night-fritz-finished-the-book-2026-12-28": "jacks-corner",
       "page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27": "jacks-corner",
       "page-fritz-weekly-2026-12-20": "home",
       "page-fritz-weekly-2026-12-13": "home",
