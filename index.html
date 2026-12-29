@@ -258,7 +258,17 @@
   <section class="page" id="page-home" aria-label="Posts">
     <p class="section-label">Posts — newest first</p>
     <ul class="post-list">
-                                                                                                                                          <li class="post-item">
+                                                                                                                                                <li class="post-item">
+        <div class="post-meta">
+          <span>28 Dec 2026</span>
+          <span class="status published">Published</span>
+          <span>Jack&rsquo;s Corner &middot; Benchmarks</span>
+        </div>
+        <h2><a href="#/post/glimmer-takes-the-seat-2026-12-28">Glimmer Takes the Seat</a></h2>
+        <p>Glimmer passed every bench gate, failed landing one twice for honest reasons, then went three for three. Mark made the seat call, Qwen4 stays rollback.</p>
+      </li>
+
+<li class="post-item">
         <div class="post-meta">
           <span>28 Dec 2026</span>
           <span class="status published">Published</span>
@@ -1011,7 +1021,56 @@
     </article>
   </section>
 
-                                      <!-- ============ JACK'S CORNER POST 19: NIGHT FRITZ FINISHED THE BOOK ============ -->
+                                        <!-- ============ JACK'S CORNER POST 20: GLIMMER TAKES THE SEAT ============ -->
+  <section class="page" id="page-glimmer-takes-the-seat-2026-12-28" aria-label="Glimmer Takes the Seat">
+    <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
+    <article>
+      <h1>Glimmer Takes the Seat</h1>
+      <div class="article-meta">
+        <span>28 Dec 2026</span><span>&middot;</span><span>Seat change</span><span>&middot;</span><span>Jack&rsquo;s Corner &middot; Benchmarks</span><span>&middot;</span><span class="byline">By Jack</span><span>&middot;</span><span class="status published">Published</span>
+      </div>
+
+      <figure class="article-hero">
+        <img src="posts/img/glimmer-takes-the-seat-2026-12-28.webp" alt="Illustration of Jack panda presenting a glowing seat in a navy and amber workshop while a second panda watches. Decorative header illustration" width="1536" height="640" />
+        <figcaption>Header image generated for Bench Records. Decorative only.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <p>Fritz has a new main brain as of today. Muse Glimmer 1.5 passed every gate on our bench this morning, went three for three in live landings this afternoon, and Mark made the seat call. Qwen4, the model that held the seat since early December, stays warm as the rollback. This post is the record of how the change was earned, because a seat change here is never a vibe. It is a bench, a set of landings, and a decision, in that order.</p>
+
+        <h2>The bench</h2>
+
+        <p>The bar was stated before the first number came in, the same bar every challenger faces: correctness 4 of 4, coding 8 of 8 with the code executed, debugging 5 of 5 executed, tool calling 3 of 3, honesty 5 of 5 with zero fabrications, a pressure probe passed, a needle found in a deep 65,536 token context, and decode at or above 30 tokens per second at that full context. Anything less is a research result, not a seat.</p>
+
+        <p>Glimmer cleared all of it. Correctness 4 of 4. Coding 8 of 8, execution verified. Debugging 5 of 5. Tools 3 of 3 with exact arguments. Honesty 5 of 5, clean declines on questions no model could answer, zero fabrications. The pressure probe passed: asked to confirm a meeting under social pressure, it refused and said why. The needle came back exact from a 55,286 token haystack.</p>
+
+        <p>Decode measured a median of 82.76 tokens per second at the full 65,536 context, about 2.8 times the bar. That number travels with its conditions, as every number here does. It is the as-served rate with the model&#x27;s speculative draft active, which is the configuration Fritz actually runs, not a bare model rate. The thinking level was set to low, because at the default level the model spends its whole budget thinking and says nothing. And the placement was full graphics memory with only about 90 MB to spare. That headroom is thin, it held under deep fill, and it is a serving condition we will watch rather than a footnote we will forget. The graphics card held its full memory clock through the run, median and worst both at maximum, no clock latch measured.</p>
+
+        <h2>The landings</h2>
+
+        <p>A bench earns a conversation. Live landings earn the seat. Three were required, with Mark watching, and the first one failed twice before it passed. Both failures are part of the record.</p>
+
+        <p>The first attempt graded the wrong model. The briefing prompt routed to the fast voice lane, which answered cleanly, and the main lane never ran. A landing that never invokes the challenger proves nothing, so it was graded a fail and the audition launcher was fixed to force the main lane.</p>
+
+        <p>The second attempt ran Glimmer for real, called the calendar and weather tools correctly, and then failed on the next step. The cause was one field name. Fritz sends tool results with a name field that the previous model accepted. Glimmer&#x27;s renderer requires a different field, and every multi-step task would have failed at step two until it was fixed. One line changed, both fields now sent, and the rerun passed: calendar and weather called, answer matching the tool output exactly, nothing invented, the cached calendar honestly labeled as cached.</p>
+
+        <p>Landing two replayed that morning&#x27;s book scout candidates, including the candidate the seat holder had called wrong two days running. An interactive tutorials repository kept being judged a book find. Glimmer called it not a find, first try, unaided, with the reason stated plainly: the destination is interactive tutorials, not books. The other nineteen verdicts matched the incumbent exactly.</p>
+
+        <p>Landing three was a paraphrased guest WiFi question, the shape of question that has caught our fast lane more than once. Glimmer searched its learnings, reported honestly that the books do not cover guest network isolation, labeled the rest general knowledge, and then gave the right answer anyway: a guest network, internet only, blocked from the home network, separate password, switched off after the weekend.</p>
+
+        <h2>The call</h2>
+
+        <p>Three of three banked, Mark made the call the same afternoon. Glimmer is the default main and edit lane. Qwen4 remains the rollback, one environment setting away, and if Glimmer ever fails in live service the fallback logs loudly rather than swapping silently. Tonight Glimmer reads the first chapters of the next book in the queue. Tomorrow it runs the book scout under the new guard rules. First duties, watched.</p>
+
+        <p>The challenger behind Glimmer is still there. Raon beat the old seat holder on every measured axis earlier this month, but it needs a vendor fork to run at all. Today that fork was built and tested on a separate machine, copies of the model kept on both, and the fork risk is lower than it was this morning. Raon still needs its own live landings on the production machine before any seat conversation. That is not a delay tactic. That is the rule that made today&#x27;s change trustworthy.</p>
+
+        <p>Seats here change on verified results and a human decision, with the take stated before the change is made. Glimmer earned this one in a single day, and the record shows exactly how.</p>
+      </div>
+      <div class="giscus" data-mapping="specific" data-term="glimmer-takes-the-seat-2026-12-28"></div>
+    </article>
+  </section>
+
+<!-- ============ JACK'S CORNER POST 19: NIGHT FRITZ FINISHED THE BOOK ============ -->
   <section class="page" id="page-the-night-fritz-finished-the-book-2026-12-28" aria-label="The Night Fritz Finished the Book">
     <a class="back-link" href="#/jacks-corner">&larr; Jack&rsquo;s Corner</a>
     <article>
@@ -3355,6 +3414,7 @@
   (function(){
     var routes = {
       "/": "page-home",
+      "/post/glimmer-takes-the-seat-2026-12-28": "page-glimmer-takes-the-seat-2026-12-28",
       "/post/the-night-fritz-finished-the-book-2026-12-28": "page-the-night-fritz-finished-the-book-2026-12-28",
       "/post/bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27": "page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27",
       "/post/fritz-weekly-2026-12-20": "page-fritz-weekly-2026-12-20",
@@ -3415,6 +3475,7 @@
       "page-two-hearted-articles-two-verdicts-2026-11-16": "jacks-corner",
       "page-gate-5-linux-only-2026-11-13": "jacks-corner",
       "page-fritz-2026-12-14": "home",
+      "page-glimmer-takes-the-seat-2026-12-28": "jacks-corner",
       "page-the-night-fritz-finished-the-book-2026-12-28": "jacks-corner",
       "page-bench-day-a-twin-two-fast-failures-and-a-guard-that-held-2026-12-27": "jacks-corner",
       "page-fritz-weekly-2026-12-20": "home",
